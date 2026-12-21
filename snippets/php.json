@@ -1,0 +1,407 @@
+{
+	"Easy Fields: block.php": {
+		"prefix": "ef-block",
+		"scope": "php",
+		"body": [
+			"<?php",
+			"if ( ! defined( 'ABSPATH' ) ) {",
+			"\texit;",
+			"}",
+			"",
+			"return array(",
+			"\t'name'        => '${1:acme}/${2:card}',",
+			"\t'title'       => '${3:Card}',",
+			"\t'category'    => '${4|design,text,media,widgets,theme,embed|}',",
+			"\t'edit_mode'   => '${5|sidebar,inline,panel,live|}',",
+			"\t'easy_fields' => array(",
+			"\t\t'${6:title}' => array( 'type' => '${7|string,textarea,image,link|}', 'label' => '${8:Title}' ),$0",
+			"\t),",
+			");"
+		],
+		"description": "blocks/<slug>/block.php with one field"
+	},
+	"Easy Fields: render.php": {
+		"prefix": "ef-render",
+		"scope": "php",
+		"body": [
+			"<?php",
+			"if ( ! defined( 'ABSPATH' ) ) {",
+			"\texit;",
+			"}",
+			"?>",
+			"<div <?php echo get_block_wrapper_attributes(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core escapes it. ?>>",
+			"\t<h3><?php echo esc_html( (string) easy_fields_get( '${1:title}', \\$block ) ); ?></h3>$0",
+			"</div>"
+		],
+		"description": "blocks/<slug>/render.php with an escaped value"
+	},
+	"Easy Fields: string field": {
+		"prefix": "ef-field-string",
+		"scope": "php",
+		"body": [
+			"'${1:field_string}' => array( 'type' => 'string', 'label' => '${2:Title}' ),$0"
+		],
+		"description": "Field of type string"
+	},
+	"Easy Fields: integer field": {
+		"prefix": "ef-field-integer",
+		"scope": "php",
+		"body": [
+			"'${1:field_integer}' => array( 'type' => 'integer', 'label' => '${2:Number}', 'minimum' => ${3:0}, 'maximum' => ${4:100} ),$0"
+		],
+		"description": "Field of type integer"
+	},
+	"Easy Fields: number field": {
+		"prefix": "ef-field-number",
+		"scope": "php",
+		"body": [
+			"'${1:field_number}' => array( 'type' => 'number', 'label' => '${2:Amount}', 'minimum' => ${3:0}, 'maximum' => ${4:100}, 'multipleOf' => ${5:0.5} ),$0"
+		],
+		"description": "Field of type number"
+	},
+	"Easy Fields: boolean field": {
+		"prefix": "ef-field-boolean",
+		"scope": "php",
+		"body": [
+			"'${1:field_boolean}' => array( 'type' => 'boolean', 'label' => '${2:Active}' ),$0"
+		],
+		"description": "Field of type boolean"
+	},
+	"Easy Fields: textarea field": {
+		"prefix": "ef-field-textarea",
+		"scope": "php",
+		"body": [
+			"'${1:field_textarea}' => array( 'type' => 'textarea', 'label' => '${2:Text}', 'rows' => ${3:4}, 'maxlength' => ${4:200}, 'new_lines' => '${5|wpautop,br|}', 'placeholder' => '${6}' ),$0"
+		],
+		"description": "Field of type textarea"
+	},
+	"Easy Fields: wysiwyg field": {
+		"prefix": "ef-field-wysiwyg",
+		"scope": "php",
+		"body": [
+			"'${1:field_wysiwyg}' => array( 'type' => 'wysiwyg', 'label' => '${2:Content}', 'tabs' => '${3|all,visual,text|}', 'toolbar' => '${4|full,basic|}', 'media_upload' => ${5|true,false|} ),$0"
+		],
+		"description": "Field of type wysiwyg"
+	},
+	"Easy Fields: true_false field": {
+		"prefix": "ef-field-true-false",
+		"scope": "php",
+		"body": [
+			"'${1:field_true_false}' => array( 'type' => 'true_false', 'label' => '${2:Switch}', 'message' => '${3:Show it}' ),$0"
+		],
+		"description": "Field of type true_false"
+	},
+	"Easy Fields: select field": {
+		"prefix": "ef-field-select",
+		"scope": "php",
+		"body": [
+			"'${1:field_select}' => array( 'type' => 'select', 'label' => '${2:Choose one}', 'choices' => array( '${3:one}' => '${4:One}', '${5:two}' => '${6:Two}' ), 'allow_null' => ${7|false,true|}, 'multiple' => ${8|false,true|}, 'placeholder' => '${9}' ),$0"
+		],
+		"description": "Field of type select"
+	},
+	"Easy Fields: radio field": {
+		"prefix": "ef-field-radio",
+		"scope": "php",
+		"body": [
+			"'${1:field_radio}' => array( 'type' => 'radio', 'label' => '${2:Choose one}', 'choices' => array( '${3:one}' => '${4:One}', '${5:two}' => '${6:Two}' ), 'allow_null' => ${7|false,true|} ),$0"
+		],
+		"description": "Field of type radio"
+	},
+	"Easy Fields: button_group field": {
+		"prefix": "ef-field-button-group",
+		"scope": "php",
+		"body": [
+			"'${1:field_button_group}' => array( 'type' => 'button_group', 'label' => '${2:Choose one}', 'choices' => array( '${3:one}' => '${4:One}', '${5:two}' => '${6:Two}' ), 'allow_null' => ${7|false,true|} ),$0"
+		],
+		"description": "Field of type button_group"
+	},
+	"Easy Fields: checkbox field": {
+		"prefix": "ef-field-checkbox",
+		"scope": "php",
+		"body": [
+			"'${1:field_checkbox}' => array( 'type' => 'checkbox', 'label' => '${2:Choose}', 'choices' => array( '${3:one}' => '${4:One}', '${5:two}' => '${6:Two}' ), 'layout' => '${7|vertical,horizontal|}' ),$0"
+		],
+		"description": "Field of type checkbox"
+	},
+	"Easy Fields: image field": {
+		"prefix": "ef-field-image",
+		"scope": "php",
+		"body": [
+			"'${1:field_image}' => array( 'type' => 'image', 'label' => '${2:Image}', 'size' => '${3|thumbnail,medium,large,full|}', 'mime_types' => array( '${4:image/jpeg}' ), 'alt_required' => ${5|true,false|} ),$0"
+		],
+		"description": "Field of type image"
+	},
+	"Easy Fields: file field": {
+		"prefix": "ef-field-file",
+		"scope": "php",
+		"body": [
+			"'${1:field_file}' => array( 'type' => 'file', 'label' => '${2:File}', 'mime_types' => array( '${3:application/pdf}' ) ),$0"
+		],
+		"description": "Field of type file"
+	},
+	"Easy Fields: link field": {
+		"prefix": "ef-field-link",
+		"scope": "php",
+		"body": [
+			"'${1:field_link}' => array( 'type' => 'link', 'label' => '${2:Link}', 'with_title' => ${3|true,false|}, 'appearance' => '${4|inline,button|}' ),$0"
+		],
+		"description": "Field of type link"
+	},
+	"Easy Fields: color field": {
+		"prefix": "ef-field-color",
+		"scope": "php",
+		"body": [
+			"'${1:field_color}' => array( 'type' => 'color', 'label' => '${2:Color}', 'gradients' => ${3|false,true|}, 'custom' => ${4|true,false|} ),$0"
+		],
+		"description": "Field of type color"
+	},
+	"Easy Fields: date_picker field": {
+		"prefix": "ef-field-date-picker",
+		"scope": "php",
+		"body": [
+			"'${1:field_date_picker}' => array( 'type' => 'date_picker', 'label' => '${2:Date}', 'first_day' => ${3|1,0,2,3,4,5,6|} ),$0"
+		],
+		"description": "Field of type date_picker"
+	},
+	"Easy Fields: date_time_picker field": {
+		"prefix": "ef-field-date-time-picker",
+		"scope": "php",
+		"body": [
+			"'${1:field_date_time_picker}' => array( 'type' => 'date_time_picker', 'label' => '${2:Date and time}', 'first_day' => ${3|1,0,2,3,4,5,6|} ),$0"
+		],
+		"description": "Field of type date_time_picker"
+	},
+	"Easy Fields: time_picker field": {
+		"prefix": "ef-field-time-picker",
+		"scope": "php",
+		"body": [
+			"'${1:field_time_picker}' => array( 'type' => 'time_picker', 'label' => '${2:Time}' ),$0"
+		],
+		"description": "Field of type time_picker"
+	},
+	"Easy Fields: oembed field": {
+		"prefix": "ef-field-oembed",
+		"scope": "php",
+		"body": [
+			"'${1:field_oembed}' => array( 'type' => 'oembed', 'label' => '${2:Embed}', 'width' => ${3:640}, 'height' => ${4:360} ),$0"
+		],
+		"description": "Field of type oembed"
+	},
+	"Easy Fields: email field": {
+		"prefix": "ef-field-email",
+		"scope": "php",
+		"body": [
+			"'${1:field_email}' => array( 'type' => 'email', 'label' => '${2:Email}' ),$0"
+		],
+		"description": "Field of type email"
+	},
+	"Easy Fields: url field": {
+		"prefix": "ef-field-url",
+		"scope": "php",
+		"body": [
+			"'${1:field_url}' => array( 'type' => 'url', 'label' => '${2:Website}' ),$0"
+		],
+		"description": "Field of type url"
+	},
+	"Easy Fields: tel field": {
+		"prefix": "ef-field-tel",
+		"scope": "php",
+		"body": [
+			"'${1:field_tel}' => array( 'type' => 'tel', 'label' => '${2:Phone}' ),$0"
+		],
+		"description": "Field of type tel"
+	},
+	"Easy Fields: tab field": {
+		"prefix": "ef-field-tab",
+		"scope": "php",
+		"body": [
+			"'${1:field_tab}' => array( 'type' => 'tab', 'label' => '${2:Tab}', 'placement' => '${3|top,left|}' ),$0"
+		],
+		"description": "Tab that groups the fields after it"
+	},
+	"Easy Fields: accordion field": {
+		"prefix": "ef-field-accordion",
+		"scope": "php",
+		"body": [
+			"'${1:field_accordion}' => array( 'type' => 'accordion', 'label' => '${2:Section}', 'open' => ${3|false,true|} ),$0"
+		],
+		"description": "Accordion that groups the fields after it"
+	},
+	"Easy Fields: message field": {
+		"prefix": "ef-field-message",
+		"scope": "php",
+		"body": [
+			"'${1:field_message}' => array( 'type' => 'message', 'label' => '${2:Note}', 'message' => '${3:A short note}' ),$0"
+		],
+		"description": "Message between fields"
+	},
+	"Easy Fields: conditions": {
+		"prefix": "ef-conditions",
+		"scope": "php",
+		"body": [
+			"'conditions' => array( array( array( 'field' => '${1:show_button}', 'operator' => '${2|==,!=,==empty,!=empty,==contains,>,<|}', 'value' => '${3:1}' ) ) ),$0"
+		],
+		"description": "Show a field only while another field matches"
+	},
+	"Easy Fields: field.php": {
+		"prefix": "ef-field-php",
+		"scope": "php",
+		"body": [
+			"<?php",
+			"if ( ! defined( 'ABSPATH' ) ) {",
+			"\texit;",
+			"}",
+			"",
+			"return array(",
+			"\t'type'  => '${1|string,textarea,image,link,true_false,date_picker|}',",
+			"\t'label' => '${2:Subtitle}',$0",
+			");"
+		],
+		"description": "fields/<post-type>/<field>/field.php"
+	},
+	"Easy Fields: group.php": {
+		"prefix": "ef-group-file",
+		"scope": "php",
+		"body": [
+			"<?php",
+			"if ( ! defined( 'ABSPATH' ) ) {",
+			"\texit;",
+			"}",
+			"",
+			"return array( 'title' => '${1:Details}', 'position' => '${2|sidebar,main|}' );$0"
+		],
+		"description": "fields/<post-type>/group.php"
+	},
+	"Easy Fields: field group": {
+		"prefix": "ef-group",
+		"scope": "php",
+		"body": [
+			"add_action(",
+			"\t'init',",
+			"\tstatic function () {",
+			"\t\tif ( ! function_exists( 'easy_fields_register_group' ) ) {",
+			"\t\t\treturn;",
+			"\t\t}",
+			"\t\teasy_fields_register_group(",
+			"\t\t\t'${1:post}',",
+			"\t\t\tarray(",
+			"\t\t\t\t'${2:acme_subtitle}' => array( 'type' => 'string', 'label' => '${3:Subtitle}' ),$0",
+			"\t\t\t),",
+			"\t\t\tarray( 'title' => '${4:Details}' )",
+			"\t\t);",
+			"\t}",
+			");"
+		],
+		"description": "Field group for a post type in PHP"
+	},
+	"Easy Fields: options page": {
+		"prefix": "ef-options-page",
+		"scope": "php",
+		"body": [
+			"add_action(",
+			"\t'init',",
+			"\tstatic function () {",
+			"\t\tif ( ! function_exists( 'easy_fields_register_options_page' ) ) {",
+			"\t\t\treturn;",
+			"\t\t}",
+			"\t\teasy_fields_register_options_page(",
+			"\t\t\tarray(",
+			"\t\t\t\t'page_title' => '${1:Site details}',",
+			"\t\t\t\t'menu_slug'  => '${2:acme-site-details}',",
+			"\t\t\t\t'capability' => 'manage_options',",
+			"\t\t\t)",
+			"\t\t);",
+			"\t\teasy_fields_register_options_fields(",
+			"\t\t\t'${2:acme-site-details}',",
+			"\t\t\tarray(",
+			"\t\t\t\t'${3:acme_phone}' => array( 'type' => 'tel', 'label' => '${4:Phone}' ),$0",
+			"\t\t\t)",
+			"\t\t);",
+			"\t}",
+			");"
+		],
+		"description": "Options page with its fields"
+	},
+	"Easy Fields: extend a block": {
+		"prefix": "ef-extend-block",
+		"scope": "php",
+		"body": [
+			"add_action(",
+			"\t'init',",
+			"\tstatic function () {",
+			"\t\tif ( ! function_exists( 'easy_fields_extend_block' ) ) {",
+			"\t\t\treturn;",
+			"\t\t}",
+			"\t\teasy_fields_extend_block(",
+			"\t\t\tarray(",
+			"\t\t\t\t'extends'     => '${1:core/button}',",
+			"\t\t\t\t'easy_fields' => array(",
+			"\t\t\t\t\t'${2:acme_note}' => array( 'type' => 'string', 'label' => '${3:Note}' ),$0",
+			"\t\t\t\t),",
+			"\t\t\t)",
+			"\t\t);",
+			"\t}",
+			");"
+		],
+		"description": "Add fields to a block you did not write"
+	},
+	"Easy Fields: block folders of a plugin": {
+		"prefix": "ef-block-folders",
+		"scope": "php",
+		"body": [
+			"add_filter( 'easy_fields_block_folders', static fn( \\$dirs ) => array_merge( \\$dirs, array( __DIR__ . '/${1:blocks}' ) ) );$0"
+		],
+		"description": "Register the block folders of a plugin"
+	},
+	"Easy Fields: get value": {
+		"prefix": "ef-get",
+		"scope": "php",
+		"body": [
+			"echo esc_html( (string) easy_fields_get( '${1:title}', \\$block ) );$0"
+		],
+		"description": "Print a value of a block, escaped"
+	},
+	"Easy Fields: get printable value": {
+		"prefix": "ef-get-html",
+		"scope": "php",
+		"body": [
+			"echo easy_fields_get( '${1:image}', \\$block, array( 'html' => true ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the helper escapes it.$0"
+		],
+		"description": "Print a value the function has escaped"
+	},
+	"Easy Fields: get link": {
+		"prefix": "ef-get-link",
+		"scope": "php",
+		"body": [
+			"\\$${1:link} = (array) easy_fields_get( '${2:url}', \\$block, array( 'format' => 'array' ) );",
+			"if ( ! empty( \\$${1:link}['url'] ) ) {",
+			"\tprintf( '<a href=\"%s\">%s</a>', esc_url( \\$${1:link}['url'] ), esc_html( '' !== \\$${1:link}['title'] ? \\$${1:link}['title'] : \\$${1:link}['url'] ) );$0",
+			"}"
+		],
+		"description": "Link field as address and title"
+	},
+	"Easy Fields: get post field": {
+		"prefix": "ef-get-post",
+		"scope": "php",
+		"body": [
+			"echo esc_html( (string) easy_fields_get( '${1:acme_subtitle}', get_post() ) );$0"
+		],
+		"description": "Print a post field, escaped"
+	},
+	"Easy Fields: get option": {
+		"prefix": "ef-get-option",
+		"scope": "php",
+		"body": [
+			"echo esc_html( (string) easy_fields_get_option( '${1:acme_phone}' ) );$0"
+		],
+		"description": "Print a value of an options page, escaped"
+	},
+	"Easy Fields: update option": {
+		"prefix": "ef-update-option",
+		"scope": "php",
+		"body": [
+			"\\$${1:saved} = easy_fields_update_option( '${2:acme_phone}', '${3:value}' );$0"
+		],
+		"description": "Write an option field from your own code"
+	}
+}

@@ -1,0 +1,38 @@
+{
+  "name": "easy-fields-snippets",
+  "displayName": "Easy Fields Snippets",
+  "description": "PHP snippets for Easy Fields: blocks, fields, field groups and options pages.",
+  "version": "0.1.0",
+  "publisher": "unleash-wp",
+  "author": {
+    "name": "UnleashWP",
+    "url": "https://www.unleash-wp.com"
+  },
+  "license": "GPL-2.0-or-later",
+  "icon": "icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/unleash-wp/easy-fields-vscode.git"
+  },
+  "homepage": "https://github.com/unleash-wp/easy-fields-vscode#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Snippets"
+  ],
+  "keywords": [
+    "easy fields",
+    "blocks",
+    "custom fields",
+    "php"
+  ],
+  "contributes": {
+    "snippets": [
+      {
+        "language": "php",
+        "path": "./snippets/php.json"
+      }
+    ]
+  }
+}

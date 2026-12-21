@@ -1,0 +1,6 @@
+.DS_Store
+/vendor/
+*.zip
+*.vsix
+dist/
+node_modules/

@@ -1,0 +1,6 @@
+.vscodeignore
+.editorconfig
+.gitattributes
+.gitignore
+tests/**
+*.vsix
