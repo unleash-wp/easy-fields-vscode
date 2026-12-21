@@ -101,6 +101,14 @@ foreach ( $snippets as $title => $snippet ) {
 	}
 }
 
+// The README is the Marketplace page: it lists every prefix.
+$readme = file_get_contents( "$root/README.md" );
+foreach ( $snippets as $snippet ) {
+	if ( ! str_contains( $readme, "| `{$snippet['prefix']}` |" ) ) {
+		fail( "README.md has no row for {$snippet['prefix']}" );
+	}
+}
+
 // Every field type the plugin has comes with a snippet.
 foreach ( \UnleashWP\Fields\validate\catalogue() as $type ) {
 	if ( false !== ( $type['active'] ?? true ) && ! isset( $types[ $type['name'] ] ) ) {

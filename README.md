@@ -1,54 +1,158 @@
-# Easy Fields Snippets
+![Easy Fields: snippets for Visual Studio Code](https://raw.githubusercontent.com/unleash-wp/easy-fields-vscode/main/images/header.png)
 
-PHP snippets for [Easy Fields](https://support.unleash-wp.com/en/guides/easy-fields/introduction).
-Type a prefix in a PHP file, press Tab and fill in the blanks.
+PHP snippets for developers who build blocks, post fields and options pages
+with [Easy Fields](https://support.unleash-wp.com/en/guides/easy-fields/introduction), real fields for the PHP-only blocks of WordPress.
+Type a prefix, press Tab and fill in the blanks. All field types come with
+their options, so you do not have to look them up.
 
-## Install
+![Typing ef-block and ef-field snippets until a card block with four fields is ready](https://raw.githubusercontent.com/unleash-wp/easy-fields-vscode/main/images/demo.gif)
 
-From a copy of this repository:
+The editor in this animation is a drawing of Visual Studio Code with the text
+the snippets insert. The field panel at the end is a screenshot of Easy Fields.
+
+## Requirements
+
+- Visual Studio Code 1.75 or newer
+- Easy Fields 0.2.0 on your site, with WordPress 7.2+ and PHP 8.1+
+
+## Installation
+
+The extension is not in the Marketplace yet. Build it from this repository:
 
 ```sh
+git clone https://github.com/unleash-wp/easy-fields-vscode.git
+cd easy-fields-vscode
 npx @vscode/vsce package
 code --install-extension easy-fields-snippets-0.1.0.vsix
 ```
 
-Or without packaging: copy the folder to
-`~/.vscode/extensions/unleash-wp.easy-fields-snippets-0.1.0` and restart
-Visual Studio Code.
+Once it is published, you will find it in the Extensions view as
+**Easy Fields Snippets**.
+
+## Quick start
+
+1. **Make a block folder.** In your theme, create `blocks/card/block.php`. Type
+   `ef-block` and press Tab.
+2. **Add the output.** Create `blocks/card/render.php` next to it and use
+   `ef-render`.
+3. **Add more fields.** Inside the `easy_fields` array, use a snippet such as
+   `ef-field-image` or `ef-field-link`.
+
+Open a page, add your block and fill in its fields.
 
 ## Snippets
 
-| Prefix | Inserts |
-|---|---|
-| `ef-block` | `blocks/<slug>/block.php` |
-| `ef-render` | `blocks/<slug>/render.php` |
-| `ef-field-...` | one field, for example `ef-field-image` or `ef-field-select` |
-| `ef-conditions` | a condition for a field |
-| `ef-field-php` | `fields/<post-type>/<field>/field.php` |
-| `ef-group-file` | `fields/<post-type>/group.php` |
-| `ef-group` | a field group in PHP |
-| `ef-options-page` | an options page with a field |
-| `ef-extend-block` | fields on a block you did not write |
-| `ef-block-folders` | block folders of a plugin |
-| `ef-get`, `ef-get-html`, `ef-get-link` | read a block value |
-| `ef-get-post` | read a post field |
-| `ef-get-option`, `ef-update-option` | read or write an option field |
+### Blocks
 
-`ef-field-...` snippets are entries of an `easy_fields` array, except
-`ef-field-php`, which is a whole file.
+| Prefix | Inserts | Goes into |
+|---|---|---|
+| `ef-block` | A block with one field | `blocks/<slug>/block.php` |
+| `ef-render` | Block output with an escaped value | `blocks/<slug>/render.php` |
+| `ef-extend-block` | Fields on a block you did not write | `functions.php` or a plugin |
+| `ef-block-folders` | Block folders of a plugin | your plugin file |
 
-## Checks
+### Text and numbers
+
+| Prefix | Inserts | Goes into |
+|---|---|---|
+| `ef-field-string` | Text | `easy_fields` array |
+| `ef-field-textarea` | Longer text | `easy_fields` array |
+| `ef-field-wysiwyg` | Rich text | `easy_fields` array |
+| `ef-field-integer` | Whole number with limits | `easy_fields` array |
+| `ef-field-number` | Number with limits and steps | `easy_fields` array |
+| `ef-field-email` | Email address | `easy_fields` array |
+| `ef-field-url` | Web address | `easy_fields` array |
+| `ef-field-tel` | Phone number | `easy_fields` array |
+
+### Choices
+
+| Prefix | Inserts | Goes into |
+|---|---|---|
+| `ef-field-boolean` | Core true or false | `easy_fields` array |
+| `ef-field-true-false` | Switch with a message | `easy_fields` array |
+| `ef-field-select` | Dropdown | `easy_fields` array |
+| `ef-field-radio` | Radio buttons | `easy_fields` array |
+| `ef-field-button-group` | Button group | `easy_fields` array |
+| `ef-field-checkbox` | Checkboxes | `easy_fields` array |
+
+### Media, links and more
+
+| Prefix | Inserts | Goes into |
+|---|---|---|
+| `ef-field-image` | Image | `easy_fields` array |
+| `ef-field-file` | File | `easy_fields` array |
+| `ef-field-link` | Link | `easy_fields` array |
+| `ef-field-oembed` | Embed | `easy_fields` array |
+| `ef-field-color` | Color | `easy_fields` array |
+| `ef-field-date-picker` | Date | `easy_fields` array |
+| `ef-field-date-time-picker` | Date and time | `easy_fields` array |
+| `ef-field-time-picker` | Time | `easy_fields` array |
+
+### Grouping and conditions
+
+| Prefix | Inserts | Goes into |
+|---|---|---|
+| `ef-field-tab` | Tab for the fields after it | `easy_fields` array |
+| `ef-field-accordion` | Accordion for the fields after it | `easy_fields` array |
+| `ef-field-message` | Note between fields | `easy_fields` array |
+| `ef-conditions` | Show a field only when another one matches | a field definition |
+
+### Post fields and options pages
+
+| Prefix | Inserts | Goes into |
+|---|---|---|
+| `ef-field-php` | One post field as a file | `fields/<post-type>/<field>/field.php` |
+| `ef-group-file` | Heading and place of the fields | `fields/<post-type>/group.php` |
+| `ef-group` | A field group in PHP | `functions.php` or a plugin |
+| `ef-options-page` | An options page with a field | `functions.php` or a plugin |
+
+### Reading and writing values
+
+| Prefix | Inserts | Goes into |
+|---|---|---|
+| `ef-get` | Print a block value, escaped | a template or `render.php` |
+| `ef-get-html` | Print a value the plugin escaped | a template or `render.php` |
+| `ef-get-link` | Link with address and title | a template or `render.php` |
+| `ef-get-post` | Print a post field | a template |
+| `ef-get-option` | Print an option field | a template |
+| `ef-update-option` | Write an option field | your own PHP code |
+
+## Examples
+
+A field snippet is one entry of the `easy_fields` array. `ef-field-select`
+inserts:
+
+```php
+'field_select' => array( 'type' => 'select', 'label' => 'Choose one', 'choices' => array( 'one' => 'One', 'two' => 'Two' ), 'allow_null' => false, 'multiple' => false, 'placeholder' => '' ),
+```
+
+`ef-get-link` reads a link field with its title:
+
+```php
+$link = (array) easy_fields_get( 'url', $block, array( 'format' => 'array' ) );
+if ( ! empty( $link['url'] ) ) {
+	printf( '<a href="%s">%s</a>', esc_url( $link['url'] ), esc_html( '' !== $link['title'] ? $link['title'] : $link['url'] ) );
+}
+```
+
+## More
+
+- [Handbook](https://support.unleash-wp.com/en/guides/easy-fields/introduction): how Easy Fields works.
+- [easy-fields-dev-setup](https://github.com/unleash-wp/easy-fields-dev-setup): theme templates to copy, with blocks, post
+  fields and an options page.
+
+## Working on this repository
 
 ```sh
 php tests/check.php /path/to/wp-content/plugins/easy-fields
+node tools/listing/render.js
 ```
 
-It checks every snippet against the plugin's code: PHP syntax, function and
-filter names, field types, options and unique prefixes.
-
-Templates to copy into a theme:
-[easy-fields-dev-setup](https://github.com/unleash-wp/easy-fields-dev-setup).
+The check reads the plugin's code and tests every snippet against it: PHP
+syntax, function and filter names, field types, options, unique prefixes and
+the tables above. The second command draws the images again and needs
+Playwright and ffmpeg.
 
 ## License
 
-GPL-2.0-or-later.
+GPL-2.0-or-later, see `LICENSE`.

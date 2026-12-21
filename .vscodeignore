@@ -4,3 +4,5 @@
 .gitignore
 tests/**
 *.vsix
+images/**
+tools/**

@@ -1,0 +1,110 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0}
+body{width:1200px;height:720px;overflow:hidden;background:#1f1f1f;color:#ccc;font-family:-apple-system,"Segoe UI",sans-serif;font-size:15px}
+.title{height:36px;background:#181818;border-bottom:1px solid #2b2b2b;display:flex;align-items:center;padding:0 14px;gap:8px}
+.title i{width:12px;height:12px;border-radius:50%;background:#4a4a4a}
+.title span{flex:1;text-align:center;color:#9d9d9d;margin-right:60px}
+.main{display:flex;height:656px}
+.files{width:196px;background:#181818;border-right:1px solid #2b2b2b;padding:12px 0;line-height:28px;white-space:nowrap}
+.files b{display:block;font-size:12px;padding:0 14px 6px;letter-spacing:.06em}
+.files div{padding-left:var(--d)}
+.files .on{background:#37373d;color:#fff}
+.editor{flex:1;position:relative;min-width:0}
+.tabs{height:38px;background:#181818;display:flex;border-bottom:1px solid #2b2b2b}
+.tabs div{padding:0 18px;line-height:37px;border-right:1px solid #2b2b2b;color:#9d9d9d}
+.tabs .on{background:#1f1f1f;color:#fff;border-top:1px solid #0078d4;height:38px}
+.code{padding:10px 0;font:16px/26px Menlo,Consolas,monospace;color:#d4d4d4}
+.line{display:flex}
+.no{width:52px;flex:none;text-align:right;padding-right:18px;color:#6e7681}
+.text{white-space:pre-wrap;flex:1;padding-right:16px;tab-size:4;padding-left:var(--hang);text-indent:calc(-1 * var(--hang));overflow-wrap:anywhere}
+.new .text{background:#2a3349}
+.caret{display:inline-block;width:2px;height:20px;background:#fff;vertical-align:-4px}
+.s{color:#ce9178}.k{color:#c586c0}.f{color:#dcdcaa}.v{color:#9cdcfe}.c{color:#6a9955}.t{color:#569cd6}.n{color:#b5cea8}
+.pop{position:absolute;background:#202020;border:1px solid #454545;width:560px;box-shadow:0 4px 18px rgba(0,0,0,.45);font:15px/28px Menlo,monospace}
+.pop div{padding:0 12px;white-space:nowrap}
+.pop .sel{background:#04395e;color:#fff}
+.pop small{display:block;font:14px/22px -apple-system,sans-serif;color:#b0b0b0;padding:7px 12px;border-top:1px solid #454545}
+.status{height:28px;background:#181818;border-top:1px solid #2b2b2b;display:flex;align-items:center;justify-content:flex-end;gap:22px;padding:0 16px;font-size:13px;color:#9d9d9d}
+.result{position:absolute;inset:0;background:#203159;color:#fff;font-family:Ubuntu,sans-serif}
+.result:before{content:"";position:absolute;inset:0;background:url(pattern.svg) 0 0/360px 360px;opacity:.06}
+.result div{position:absolute;left:92px;top:262px;width:500px}
+.result h2{font-size:48px;line-height:1.15;text-wrap:balance}
+.result p{font-size:23px;line-height:1.45;color:#c4cee3;margin-top:20px;text-wrap:balance}
+.result img{position:absolute;right:120px;top:40px;height:640px;border-radius:12px;box-shadow:0 0 40px rgba(0,0,0,.35)}
+</style></head><body></body><script>
+const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function paint(line) {
+	return line.replace(/(\/\/.*?(?=\?>|$))|('(?:[^'\\]|\\.)*')|(<\?php|\?>)|\b(if|return|exit|echo)\b|(\$\w+)|\b([a-z_]+)(?=\()|\b(\d+|true|false)\b|([\s\S])/g,
+		(m,c,s,t,k,v,f,n) => { const cls = c?'c':s?'s':t?'t':k?'k':v?'v':f?'f':n?'n':''; return cls ? `<span class="${cls}">${esc(m)}</span>` : esc(m); });
+}
+function show(state) {
+	if (state.result) {
+		document.body.innerHTML = `<div class="result"><div><h2>Four fields, one PHP file.</h2><p>The block settings as Easy Fields draws them. No build step.</p></div><img src="panel.png" alt=""></div>`;
+		return;
+	}
+	const rows = state.lines.map((l, i) => {
+		const hang = (l.match(/^\t*/)[0].length * 4 + 4) + 'ch';
+		const caret = state.caret === i ? '<span class="caret"></span>' : '';
+		return `<div class="line${state.fresh && i >= state.fresh[0] && i <= state.fresh[1] ? ' new' : ''}"><span class="no">${i+1}</span><span class="text" style="--hang:${hang}">${paint(l)}${caret}</span></div>`;
+	}).join('');
+	const file = (n, d, on) => `<div class="${on?'on':''}" style="--d:${d}px">${n}</div>`;
+	document.body.innerHTML = `<div class="title"><i></i><i></i><i></i><span>${state.file} | my-theme</span></div>
+	<div class="main"><div class="files"><b>MY-THEME</b>${file('blocks',14)}${file('card',30)}${file('block.php',46,state.file==='block.php')}${file('render.php',46,state.file==='render.php')}${file('functions.php',14)}${file('style.css',14)}${file('theme.json',14)}</div>
+	<div class="editor"><div class="tabs"><div class="${state.file==='block.php'?'on':''}">block.php</div><div class="${state.file==='render.php'?'on':''}">render.php</div></div><div class="code">${rows}</div></div></div>
+	<div class="status"><span>Spaces: tabs</span><span>UTF-8</span><span>PHP</span></div>`;
+	if (state.pop) {
+		const caret = document.querySelector('.caret').getBoundingClientRect();
+		const editor = document.querySelector('.editor').getBoundingClientRect();
+		const pop = document.createElement('div');
+		pop.className = 'pop';
+		pop.innerHTML = state.pop.items.map((p, i) => `<div class="${i?'':'sel'}">&#9633; ${p}</div>`).join('') + `<small>${esc(state.pop.about)}</small>`;
+		pop.style.left = Math.min(caret.left - editor.left - 40, editor.width - 580) + 'px';
+		pop.style.top = (caret.bottom - editor.top + 4) + 'px';
+		document.querySelector('.editor').appendChild(pop);
+	}
+}
+
+// The inserted text is what snippets/php.json really holds, with the blanks filled.
+function timeline(snippets) {
+	const by = Object.fromEntries(Object.values(snippets).map(s => [s.prefix, s]));
+	const fill = (prefix, answers = {}) => by[prefix].body.join('\n')
+		.replace(/(?<!\\)\$\{(\d+)\|([^,|}]*)[^}]*\|\}/g, (m, n, d) => answers[n] ?? d)
+		.replace(/(?<!\\)\$\{(\d+)(?::([^}]*))?\}/g, (m, n, d) => answers[n] ?? d ?? '')
+		.replace(/(?<!\\)\$\d+/g, '').replace(/\\\$/g, '$').split('\n');
+	const frames = [];
+	const add = (ms, state) => frames.push({ ms, state: structuredClone(state) });
+	let lines = [''];
+	function insert(file, prefix, at, indent, answers) {
+		const base = lines.slice();
+		for (let i = 1; i <= prefix.length; i++) {
+			const typed = base.slice();
+			typed[at] = indent + prefix.slice(0, i);
+			const items = Object.values(snippets).map(s => s.prefix).filter(p => p.startsWith(prefix.slice(0, i)));
+			items.sort((a, b) => (b === prefix) - (a === prefix));
+			add(i === prefix.length ? 700 : 70, { file, lines: typed, caret: at, pop: i > 2 ? { items: items.slice(0, 3), about: by[prefix].description } : null });
+		}
+		const body = fill(prefix, answers).map(l => indent + l);
+		lines = [...base.slice(0, at), ...body, ...base.slice(at + 1)];
+		return [at, at + body.length - 1];
+	}
+	const done = (file, fresh, ms) => add(ms, { file, lines, fresh, caret: fresh[1] });
+
+	add(700, { file: 'block.php', lines, caret: 0 });
+	let fresh = insert('block.php', 'ef-block', 0, '', { 7: 'string' });
+	done('block.php', fresh, 1800);
+	const field = (prefix, after, answers, ms) => {
+		const at = lines.findIndex(l => l.includes(after)) + 1;
+		lines.splice(at, 0, '\t\t');
+		add(250, { file: 'block.php', lines, caret: at });
+		done('block.php', insert('block.php', prefix, at, '\t\t', answers), ms);
+	};
+	field('ef-field-image', "'easy_fields'", { 1: 'image' }, 1100);
+	field('ef-field-textarea', "'title' =>", { 1: 'text' }, 1100);
+	field('ef-field-link', "'text' =>", { 1: 'url', 2: 'Link', 4: 'button' }, 2000);
+	lines = [''];
+	add(500, { file: 'render.php', lines, caret: 0 });
+	done('render.php', insert('render.php', 'ef-render', 0, '', {}), 2000);
+	add(4500, { result: true });
+	return frames;
+}
+</script></html>

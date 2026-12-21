@@ -22,10 +22,12 @@
     "Snippets"
   ],
   "keywords": [
-    "easy fields",
+    "wordpress",
+    "php",
     "blocks",
-    "custom fields",
-    "php"
+    "fields",
+    "gutenberg",
+    "easy fields"
   ],
   "contributes": {
     "snippets": [
@@ -34,5 +36,12 @@
         "path": "./snippets/php.json"
       }
     ]
+  },
+  "galleryBanner": {
+    "color": "#203159",
+    "theme": "dark"
+  },
+  "bugs": {
+    "url": "https://github.com/unleash-wp/easy-fields-vscode/issues"
   }
 }
