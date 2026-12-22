@@ -1,7 +1,10 @@
-![Easy Fields: snippets for Visual Studio Code](https://raw.githubusercontent.com/unleash-wp/easy-fields-vscode/main/images/header.png)
+![Easy Fields: WordPress snippets for Visual Studio Code](https://raw.githubusercontent.com/unleash-wp/easy-fields-vscode/main/images/header.png)
 
-PHP, JavaScript and Twig snippets for developers who build blocks, post fields and
-options pages with [Easy Fields](https://support.unleash-wp.com/en/guides/easy-fields/introduction), real fields for the PHP-only blocks of WordPress.
+**WordPress snippets for Visual Studio Code.** For developers who build WordPress
+blocks, post fields and options pages with
+[Easy Fields](https://support.unleash-wp.com/en/guides/easy-fields/introduction), a plugin that adds real fields to
+the PHP-only blocks of WordPress. The snippets are for PHP, JavaScript and Twig.
+
 Type a prefix, press Tab and fill in the blanks. All field types come with
 their options, so you do not have to look them up.
 
