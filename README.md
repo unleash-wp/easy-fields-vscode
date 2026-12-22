@@ -13,7 +13,7 @@ the snippets insert. The field panel at the end is a screenshot of Easy Fields.
 ## Requirements
 
 - Visual Studio Code 1.151 or newer
-- Easy Fields 0.2.0 or newer on your site, with WordPress 7.2+ and PHP 8.1+
+- Easy Fields 1.0.0 or newer on your site, with WordPress 7.2+ and PHP 8.1+
 
 Easy Fields is not in the WordPress plugin directory yet. The snippets need it to
 work on your site.
@@ -199,7 +199,7 @@ syntax, function and filter names, field types, options, unique prefixes and
 the tables above. The second command checks prefixes and the changelog. The
 third draws the images again and needs Playwright and ffmpeg.
 
-A tag such as `v0.2.0` on `main` builds the VSIX on GitHub and creates the
+A tag such as `v1.0.0` on `main` builds the VSIX on GitHub and creates the
 release with it.
 
 ## License

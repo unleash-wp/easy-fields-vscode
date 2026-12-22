@@ -2,7 +2,7 @@
   "name": "easy-fields-snippets",
   "displayName": "Easy Fields Snippets",
   "description": "PHP and JavaScript snippets for Easy Fields: blocks, fields, field groups, options pages and your own field types.",
-  "version": "0.2.0",
+  "version": "1.0.0",
   "publisher": "unleash-wp",
   "author": {
     "name": "UnleashWP",
