@@ -222,7 +222,7 @@ foreach ( array_unique( $found[0] ) as $name ) {
 }
 
 // Script handles exist in the plugin.
-preg_match_all( "/'(unleashwp-fields[a-z-]*)'/", $texts, $handles );
+preg_match_all( "/'((?:unleashwp|easy)-fields[a-z-]*)'/", $texts, $handles );
 foreach ( array_unique( $handles[1] ) as $handle ) {
 	if ( ! str_contains( $source, "'$handle'" ) ) {
 		fail( "the script handle $handle is not in the plugin" );

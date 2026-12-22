@@ -152,7 +152,7 @@ project.
 |---|---|---|
 | `ef-js-type` | Component of a field type that stores text, with ef-type in PHP | your editor script |
 | `ef-js-register` | Register the component of a field type | your editor script |
-| `ef-js-register-toolbar` | Register a component and its toolbar variant, the type needs 'toolbar' => true | your editor script |
+| `ef-js-register-toolbar` | Register a component and its toolbar variant, type and field need 'toolbar' => true | your editor script |
 | `ef-js-get` | The component of a registered field type | your editor script |
 | `ef-js-wrap` | Extend the field of an existing type | your editor script |
 | `ef-js-control` | Draw a field in a block written in JavaScript | the script of your block |

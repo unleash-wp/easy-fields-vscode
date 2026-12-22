@@ -35,7 +35,7 @@
 		"body": [
 			"window.unleashwp.fields.register( '${1:acme/stars}', ${2:Stars}, { toolbar: ${3:StarsToolbar} } );$0"
 		],
-		"description": "Register a component and its toolbar variant, the type needs 'toolbar' => true"
+		"description": "Register a component and its toolbar variant, type and field need 'toolbar' => true"
 	},
 	"Easy Fields: get a field type component": {
 		"prefix": "ef-js-get",
