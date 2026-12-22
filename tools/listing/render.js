@@ -21,7 +21,8 @@ const url = (file) => pathToFileURL(path.join(here, file)).href;
 
 	const page = await browser.newPage({ viewport: { width: 1200, height: 720 } });
 	await page.goto(url('demo.html'));
-	const snippets = JSON.parse(fs.readFileSync(path.join(root, 'snippets/php.json'), 'utf8'));
+	const read = (file) => JSON.parse(fs.readFileSync(path.join(root, 'snippets', file), 'utf8'));
+	const snippets = { ...read('php-files.json'), ...read('php.json') };
 	const list = await page.evaluate((s) => timeline(s), snippets);
 	const concat = [];
 	for (const [i, { ms, state }] of list.entries()) {

@@ -64,7 +64,7 @@ function show(state) {
 	}
 }
 
-// The inserted text is what snippets/php.json really holds, with the blanks filled.
+// The inserted text is what the files in snippets/ really hold, with the blanks filled.
 function timeline(snippets) {
 	const by = Object.fromEntries(Object.values(snippets).map(s => [s.prefix, s]));
 	const fill = (prefix, answers = {}) => by[prefix].body.join('\n')

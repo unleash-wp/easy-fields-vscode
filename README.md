@@ -15,6 +15,9 @@ the snippets insert. The field panel at the end is a screenshot of Easy Fields.
 - Visual Studio Code 1.75 or newer
 - Easy Fields 0.2.0 on your site, with WordPress 7.2+ and PHP 8.1+
 
+Easy Fields is not in the WordPress plugin directory yet. The snippets need it to
+work on your site.
+
 ## Installation
 
 1. Download the `.vsix` file from the
@@ -43,8 +46,8 @@ does not update itself.
 
 Open a page, add your block and fill in its fields.
 
-The extension lists snippets first in the suggestions of PHP, JSX and TSX files, so Tab
-inserts the snippet and not an HTML tag from Emmet. To change that, set
+The extension lists snippets first in the suggestions of PHP, JSX and TSX files,
+so Tab inserts the snippet and not an HTML tag from Emmet. To change that, set
 `editor.snippetSuggestions` for the language, such as `[php]`, in your settings.
 
 ## Snippets
