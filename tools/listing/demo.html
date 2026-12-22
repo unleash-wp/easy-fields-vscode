@@ -30,7 +30,7 @@ body{width:1200px;height:720px;overflow:hidden;background:#1f1f1f;color:#ccc;fon
 .result div{position:absolute;left:92px;top:262px;width:500px}
 .result h2{font-size:48px;line-height:1.15;text-wrap:balance}
 .result p{font-size:23px;line-height:1.45;color:#c4cee3;margin-top:20px;text-wrap:balance}
-.result img{position:absolute;right:120px;top:40px;height:640px;border-radius:12px;box-shadow:0 0 40px rgba(0,0,0,.35)}
+.result img{position:absolute;right:120px;top:90px;height:540px;border-radius:12px;box-shadow:0 0 40px rgba(0,0,0,.35)}
 </style></head><body></body><script>
 const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 function paint(line) {
@@ -39,7 +39,7 @@ function paint(line) {
 }
 function show(state) {
 	if (state.result) {
-		document.body.innerHTML = `<div class="result"><div><h2>Four fields, one PHP file.</h2><p>The block settings as Easy Fields draws them. No build step.</p></div><img src="panel.png" alt=""></div>`;
+		document.body.innerHTML = `<div class="result"><div><h2>Your fields, one PHP file.</h2><p>The block settings as Easy Fields draws them. No build step.</p></div><img src="panel.png" alt=""></div>`;
 		return;
 	}
 	const rows = state.lines.map((l, i) => {
