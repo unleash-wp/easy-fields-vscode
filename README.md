@@ -224,8 +224,10 @@ syntax, function and filter names, field types, options, unique prefixes and
 the tables above. The second command checks prefixes and the changelog. The
 third draws the images again and needs Playwright and ffmpeg.
 
-A tag such as `v1.0.0` on `main` builds the VSIX on GitHub and creates the
-release with it.
+A tag such as `v1.0.0` on `main` builds the VSIX on GitHub, creates the
+release with it and publishes the same file in the Marketplace.
+Afterwards, check the Publish run in Actions: the Release run stays green even
+if the Marketplace refuses the file.
 
 ## License
 
