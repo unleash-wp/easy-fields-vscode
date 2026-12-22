@@ -1,8 +1,8 @@
 {
   "name": "easy-fields-snippets",
   "displayName": "Easy Fields Snippets",
-  "description": "PHP and JavaScript snippets for Easy Fields: blocks, fields, field groups, options pages and your own field types.",
-  "version": "1.0.0",
+  "description": "PHP, JavaScript and Twig snippets for Easy Fields: blocks, fields, field groups, options pages and your own field types.",
+  "version": "1.1.0",
   "publisher": "unleash-wp",
   "author": {
     "name": "UnleashWP",
@@ -25,12 +25,25 @@
     "wordpress",
     "php",
     "javascript",
+    "twig",
+    "timber",
     "blocks",
     "fields",
     "gutenberg",
     "easy fields"
   ],
   "contributes": {
+    "languages": [
+      {
+        "id": "twig",
+        "aliases": [
+          "Twig"
+        ],
+        "extensions": [
+          ".twig"
+        ]
+      }
+    ],
     "snippets": [
       {
         "language": "php",
@@ -59,6 +72,10 @@
       {
         "language": "typescriptreact",
         "path": "./snippets/js.json"
+      },
+      {
+        "language": "twig",
+        "path": "./snippets/twig.json"
       }
     ],
     "configurationDefaults": {
@@ -69,6 +86,9 @@
         "editor.snippetSuggestions": "top"
       },
       "[typescriptreact]": {
+        "editor.snippetSuggestions": "top"
+      },
+      "[twig]": {
         "editor.snippetSuggestions": "top"
       }
     }

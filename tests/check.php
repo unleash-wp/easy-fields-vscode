@@ -63,7 +63,7 @@ function check_block( array $args, string $what ): void {
 }
 
 // Every JSON file parses.
-foreach ( array( 'package.json', 'snippets/php.json', 'snippets/php-files.json', 'snippets/js.json' ) as $file ) {
+foreach ( array( 'package.json', 'snippets/php.json', 'snippets/php-files.json', 'snippets/js.json', 'snippets/twig.json' ) as $file ) {
 	if ( ! is_array( json_decode( file_get_contents( "$root/$file" ), true ) ) ) {
 		fail( "$file is no JSON" );
 	}
@@ -74,6 +74,7 @@ $inline   = json_decode( file_get_contents( "$root/snippets/php.json" ), true );
 $files    = json_decode( file_get_contents( "$root/snippets/php-files.json" ), true );
 $snippets = array_merge( $inline, $files );
 $scripts  = json_decode( file_get_contents( "$root/snippets/js.json" ), true );
+$twig     = json_decode( file_get_contents( "$root/snippets/twig.json" ), true );
 $types    = array();
 $texts    = '';
 foreach ( array_count_values( array_column( $snippets, 'prefix' ) ) as $prefix => $count ) {
@@ -179,6 +180,33 @@ foreach ( $snippets as $snippet ) {
 	}
 }
 
+// Twig: only functions the plugin gives to Timber. No bare |e: it encodes a stored entity twice.
+$functions = file_get_contents( "$plugin/integrations/twig.php" );
+foreach ( $twig as $snippet ) {
+	$code = expand( $snippet['body'] );
+	preg_match_all( '/\b(\w+)\(/', $code, $calls );
+	foreach ( $calls[1] as $call ) {
+		if ( ! preg_match( "/'$call'\s*=>/", $functions ) ) {
+			fail( "{$snippet['prefix']}: $call() is no Twig function of the plugin" );
+		}
+	}
+	preg_match_all( '/\{\{(.*?)\}\}(?!\})/', $code, $prints );
+	foreach ( $prints[1] as $print ) {
+		if ( ! preg_match( '/\|esc_(html|url) $|^ wrapper\|raw $|\{ html: true \} \) $/', $print ) ) {
+			fail( "{$snippet['prefix']} prints without escaping:$print" );
+		}
+	}
+}
+$languages = array_column( $contributes['languages'] ?? array(), 'extensions', 'id' );
+// VS Code drops snippets of a language nobody registers, and it has no Twig of its own.
+if ( array( '.twig' ) !== ( $languages['twig'] ?? null ) ) {
+	fail( 'the language twig is not registered' );
+}
+$render = expand( $files['Easy Fields: render.php with Twig']['body'] );
+if ( ! str_contains( $render, "'wrapper' =>" ) || ! str_contains( $render, "'block'   =>" ) ) {
+	fail( 'ef-render-twig does not hand over what the Twig snippets read' );
+}
+
 // The JavaScript block has its title and attributes from PHP: both name the same block and attribute.
 $prefixed = array_column( $snippets, null, 'prefix' );
 $block_php = expand( $prefixed['ef-block-js']['body'] );
@@ -191,7 +219,7 @@ if ( ! str_contains( $block_php, "register_block_type(\n\t\t\t'{$name[1]}'" ) ||
 
 // The README is the Marketplace page: it lists every prefix.
 $readme = file_get_contents( "$root/README.md" );
-foreach ( array_merge( $snippets, $scripts ) as $snippet ) {
+foreach ( array_merge( $snippets, $scripts, $twig ) as $snippet ) {
 	if ( ! str_contains( $readme, "| `{$snippet['prefix']}` |" ) ) {
 		fail( "README.md has no row for {$snippet['prefix']}" );
 	}
@@ -235,5 +263,5 @@ if ( ! isset( \UnleashWP\Fields\types()['acme/stars']['sanitize'] ) ) {
 	fail( 'ef-type is not a field type the library takes' );
 }
 
-printf( "%d snippets, %d names: %d failed\n", count( $snippets ) + count( $scripts ), count( array_unique( $found[0] ) ), $fail );
+printf( "%d snippets, %d names: %d failed\n", count( $snippets ) + count( $scripts ) + count( $twig ), count( array_unique( $found[0] ) ), $fail );
 exit( $fail ? 1 : 0 );

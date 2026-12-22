@@ -35,6 +35,27 @@
 		],
 		"description": "blocks/<slug>/render.php with an escaped value"
 	},
+	"Easy Fields: render.php with Twig": {
+		"prefix": "ef-render-twig",
+		"scope": "php",
+		"body": [
+			"<?php",
+			"if ( ! defined( 'ABSPATH' ) ) {",
+			"\texit;",
+			"}",
+			"if ( ! class_exists( Timber\\Timber::class ) ) {",
+			"\treturn;",
+			"}",
+			"Timber\\Timber::render(",
+			"\t'${1:card}.twig',",
+			"\tarray(",
+			"\t\t'block'   => \\$block,",
+			"\t\t'wrapper' => get_block_wrapper_attributes(),",
+			"\t)",
+			");$0"
+		],
+		"description": "blocks/<slug>/render.php that hands the block to a Twig template of Timber"
+	},
 	"Easy Fields: field.php": {
 		"prefix": "ef-field-php",
 		"scope": "php",

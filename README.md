@@ -1,6 +1,6 @@
 ![Easy Fields: snippets for Visual Studio Code](https://raw.githubusercontent.com/unleash-wp/easy-fields-vscode/main/images/header.png)
 
-PHP and JavaScript snippets for developers who build blocks, post fields and
+PHP, JavaScript and Twig snippets for developers who build blocks, post fields and
 options pages with [Easy Fields](https://support.unleash-wp.com/en/guides/easy-fields/introduction), real fields for the PHP-only blocks of WordPress.
 Type a prefix, press Tab and fill in the blanks. All field types come with
 their options, so you do not have to look them up.
@@ -40,7 +40,7 @@ A version installed from a file does not update itself.
 
 Open a page, add your block and fill in its fields.
 
-The extension lists snippets first in the suggestions of PHP, JSX and TSX files,
+The extension lists snippets first in the suggestions of PHP, JSX, TSX and Twig files,
 so Tab inserts the snippet and not an HTML tag from Emmet. To change that, set
 `editor.snippetSuggestions` for the language, such as `[php]`, in your settings.
 
@@ -52,6 +52,7 @@ so Tab inserts the snippet and not an HTML tag from Emmet. To change that, set
 |---|---|---|
 | `ef-block` | A block with one field | `blocks/<slug>/block.php` |
 | `ef-render` | Block output with an escaped value | `blocks/<slug>/render.php` |
+| `ef-render-twig` | Block output with a Twig template of Timber | `blocks/<slug>/render.php` |
 | `ef-extend-block` | Fields on a block you did not write | `functions.php` or a plugin |
 | `ef-block-folders` | Block folders of a plugin | your plugin file |
 
@@ -162,6 +163,28 @@ project.
 | `ef-js-empty` | Empty state of the library window | your editor script |
 | `ef-js-dynamic-input` | Add something beside the input of a dynamic field | your editor script |
 | `ef-js-stored-value` | Read a date or link another plugin stored | your editor script |
+
+### Twig
+
+For themes with [Timber](https://timber.github.io/docs/v2/) 2.1 or newer. Use
+`ef-render-twig` in `render.php`, then these in the template of the block.
+`ef-twig-get-post` is for the templates of your theme, where Timber has `post`.
+[Timber and Twig](https://support.unleash-wp.com/en/guides/easy-fields/timber-twig)
+explains how they work together.
+
+| Prefix | Inserts | Goes into |
+|---|---|---|
+| `ef-twig-block` | Template of a block with an image and a title | `views/<name>.twig` |
+| `ef-twig-get` | Print a block value, escaped | a Twig template |
+| `ef-twig-get-html` | Print a value the plugin escaped | a Twig template |
+| `ef-twig-get-link` | Link with address and title | a Twig template |
+| `ef-twig-get-post` | Print a post field | a theme template with `post` |
+| `ef-twig-get-option` | Print an option field | a Twig template |
+| `ef-twig-if` | Show something only while a switch is on or a field is not empty and not 0 | a Twig template |
+
+The language of the file must be Twig. If you set `.twig` files to HTML in
+`files.associations`, remove that entry. For colors in Twig files, add a Twig
+extension of your choice.
 
 ## Examples
 

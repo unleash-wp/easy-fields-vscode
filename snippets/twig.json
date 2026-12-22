@@ -1,0 +1,62 @@
+{
+	"Easy Fields: Twig template of a block": {
+		"prefix": "ef-twig-block",
+		"body": [
+			"{% set ${1:title} = easy_fields_get( '${1:title}', block ) %}",
+			"<div {{ wrapper|raw }}>",
+			"\t{{ easy_fields_get( '${2:image}', block, { html: true } ) }}",
+			"\t{% if ${1:title} != '' %}",
+			"\t\t<h3>{{ ${1:title}|esc_html }}</h3>",
+			"\t{% endif %}$0",
+			"</div>"
+		],
+		"description": "Template of a block with an image and a title, with ef-render-twig in PHP"
+	},
+	"Easy Fields: get value in Twig": {
+		"prefix": "ef-twig-get",
+		"body": [
+			"{{ easy_fields_get( '${1:title}', block )|esc_html }}$0"
+		],
+		"description": "Print a value of a block, escaped"
+	},
+	"Easy Fields: get printable value in Twig": {
+		"prefix": "ef-twig-get-html",
+		"body": [
+			"{{ easy_fields_get( '${1:image}', block, { html: true } ) }}$0"
+		],
+		"description": "Print a value the function has escaped"
+	},
+	"Easy Fields: get link in Twig": {
+		"prefix": "ef-twig-get-link",
+		"body": [
+			"{% set ${1:link} = easy_fields_get( '${2:url}', block, { format: 'array' } ) %}",
+			"{% if ${1:link} %}",
+			"\t<a href=\"{{ ${1:link}.url|esc_url }}\"{% if ${1:link}.target %} target=\"_blank\" rel=\"noopener\"{% endif %}>{{ ( ${1:link}.title ?: ${1:link}.url )|esc_html }}</a>$0",
+			"{% endif %}"
+		],
+		"description": "Link field as address and title, in a new tab if the editor chose it"
+	},
+	"Easy Fields: get post field in Twig": {
+		"prefix": "ef-twig-get-post",
+		"body": [
+			"{{ easy_fields_get( '${1:acme_subtitle}', post.ID )|esc_html }}$0"
+		],
+		"description": "Print a post field, escaped, in a theme template with post"
+	},
+	"Easy Fields: get option in Twig": {
+		"prefix": "ef-twig-get-option",
+		"body": [
+			"{{ easy_fields_get_option( '${1:acme_phone}' )|esc_html }}$0"
+		],
+		"description": "Print a value of an options page, escaped"
+	},
+	"Easy Fields: condition in Twig": {
+		"prefix": "ef-twig-if",
+		"body": [
+			"{% if easy_fields_get( '${1:show_button}', block ) %}",
+			"\t$0",
+			"{% endif %}"
+		],
+		"description": "Print something only while a switch is on or a field is not empty and not 0"
+	}
+}

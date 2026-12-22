@@ -4,6 +4,16 @@ All notable changes to this extension are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versions
 follow [Semantic Versioning](https://semver.org/).
 
+## [1.1.0] - Unreleased
+
+### Added
+
+- Twig snippets for Timber themes: a template for a block, values, links, post
+  fields, options and conditions.
+- `ef-render-twig` for a `render.php` that hands the block to a Twig template.
+- Visual Studio Code knows `.twig` files, so the snippets work without another
+  extension.
+
 ## [1.0.0] - 2026-12-22
 
 ### Added
