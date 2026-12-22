@@ -40,6 +40,10 @@ Once it is published, you will find it in the Extensions view as
 
 Open a page, add your block and fill in its fields.
 
+The extension lists snippets first in the suggestions of PHP files, so Tab
+inserts the snippet and not an HTML tag from Emmet. To change that, set
+`editor.snippetSuggestions` for `[php]` in your settings.
+
 ## Snippets
 
 ### Blocks

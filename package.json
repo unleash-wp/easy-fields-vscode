@@ -34,8 +34,21 @@
       {
         "language": "php",
         "path": "./snippets/php.json"
+      },
+      {
+        "language": "php",
+        "path": "./snippets/php-files.json"
+      },
+      {
+        "language": "html",
+        "path": "./snippets/php-files.json"
       }
-    ]
+    ],
+    "configurationDefaults": {
+      "[php]": {
+        "editor.snippetSuggestions": "top"
+      }
+    }
   },
   "galleryBanner": {
     "color": "#203159",

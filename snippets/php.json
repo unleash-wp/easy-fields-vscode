@@ -1,40 +1,4 @@
 {
-	"Easy Fields: block.php": {
-		"prefix": "ef-block",
-		"scope": "php",
-		"body": [
-			"<?php",
-			"if ( ! defined( 'ABSPATH' ) ) {",
-			"\texit;",
-			"}",
-			"",
-			"return array(",
-			"\t'name'        => '${1:acme}/${2:card}',",
-			"\t'title'       => '${3:Card}',",
-			"\t'category'    => '${4|design,text,media,widgets,theme,embed|}',",
-			"\t'edit_mode'   => '${5|sidebar,inline,panel,live|}',",
-			"\t'easy_fields' => array(",
-			"\t\t'${6:title}' => array( 'type' => '${7|string,textarea,image,link|}', 'label' => '${8:Title}' ),$0",
-			"\t),",
-			");"
-		],
-		"description": "blocks/<slug>/block.php with one field"
-	},
-	"Easy Fields: render.php": {
-		"prefix": "ef-render",
-		"scope": "php",
-		"body": [
-			"<?php",
-			"if ( ! defined( 'ABSPATH' ) ) {",
-			"\texit;",
-			"}",
-			"?>",
-			"<div <?php echo get_block_wrapper_attributes(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core escapes it. ?>>",
-			"\t<h3><?php echo esc_html( (string) easy_fields_get( '${1:title}', \\$block ) ); ?></h3>$0",
-			"</div>"
-		],
-		"description": "blocks/<slug>/render.php with an escaped value"
-	},
 	"Easy Fields: string field": {
 		"prefix": "ef-field-string",
 		"scope": "php",
@@ -242,35 +206,6 @@
 			"'conditions' => array( array( array( 'field' => '${1:show_button}', 'operator' => '${2|==,!=,==empty,!=empty,==contains,>,<|}', 'value' => '${3:1}' ) ) ),$0"
 		],
 		"description": "Show a field only while another field matches"
-	},
-	"Easy Fields: field.php": {
-		"prefix": "ef-field-php",
-		"scope": "php",
-		"body": [
-			"<?php",
-			"if ( ! defined( 'ABSPATH' ) ) {",
-			"\texit;",
-			"}",
-			"",
-			"return array(",
-			"\t'type'  => '${1|string,textarea,image,link,true_false,date_picker|}',",
-			"\t'label' => '${2:Subtitle}',$0",
-			");"
-		],
-		"description": "fields/<post-type>/<field>/field.php"
-	},
-	"Easy Fields: group.php": {
-		"prefix": "ef-group-file",
-		"scope": "php",
-		"body": [
-			"<?php",
-			"if ( ! defined( 'ABSPATH' ) ) {",
-			"\texit;",
-			"}",
-			"",
-			"return array( 'title' => '${1:Details}', 'position' => '${2|sidebar,main|}' );$0"
-		],
-		"description": "fields/<post-type>/group.php"
 	},
 	"Easy Fields: field group": {
 		"prefix": "ef-group",

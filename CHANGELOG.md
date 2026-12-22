@@ -13,3 +13,4 @@ follow [Semantic Versioning](https://semver.org/).
 - Snippets for conditions, post fields, field groups and options pages.
 - Snippets for adding fields to other blocks and for block folders of a plugin.
 - Snippets for reading and writing values.
+- Snippets come before Emmet in the suggestions of PHP files.

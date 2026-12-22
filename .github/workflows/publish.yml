@@ -33,10 +33,10 @@ jobs:
       - name: Check snippets JSON and prefixes
         run: |
           node -e '
-            const s = require("./snippets/php.json");
+            const s = [require("./snippets/php.json"), require("./snippets/php-files.json")].flatMap(Object.entries);
             const seen = new Set();
             let fail = 0;
-            for (const [name, v] of Object.entries(s)) {
+            for (const [name, v] of s) {
               for (const p of [].concat(v.prefix)) {
                 if (seen.has(p)) { console.log("Duplicate prefix " + p + " in " + name); fail++; }
                 seen.add(p);

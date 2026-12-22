@@ -63,14 +63,16 @@ function check_block( array $args, string $what ): void {
 }
 
 // Every JSON file parses.
-foreach ( array( 'package.json', 'snippets/php.json' ) as $file ) {
+foreach ( array( 'package.json', 'snippets/php.json', 'snippets/php-files.json' ) as $file ) {
 	if ( ! is_array( json_decode( file_get_contents( "$root/$file" ), true ) ) ) {
 		fail( "$file is no JSON" );
 	}
 }
 
 // Snippets: syntax, and the fields they insert.
-$snippets = json_decode( file_get_contents( "$root/snippets/php.json" ), true );
+$inline   = json_decode( file_get_contents( "$root/snippets/php.json" ), true );
+$files    = json_decode( file_get_contents( "$root/snippets/php-files.json" ), true );
+$snippets = array_merge( $inline, $files );
 $types    = array();
 $texts    = '';
 foreach ( array_count_values( array_column( $snippets, 'prefix' ) ) as $prefix => $count ) {
@@ -99,6 +101,24 @@ foreach ( $snippets as $title => $snippet ) {
 		$args = eval( substr( str_replace( "exit;", 'return;', $code ), 5 ) );
 		check_block( $args, $prefix );
 	}
+}
+
+// VS Code treats an empty PHP file as HTML, so snippets that open with <?php
+// are registered for both languages, from a file of their own.
+foreach ( $snippets as $title => $snippet ) {
+	if ( str_starts_with( $snippet['body'][0], '<?php' ) !== isset( $files[ $title ] ) ) {
+		fail( "{$snippet['prefix']} is in the wrong snippets file" );
+	}
+}
+$contributes = json_decode( file_get_contents( "$root/package.json" ), true )['contributes'];
+foreach ( array( 'php', 'html' ) as $language ) {
+	if ( ! in_array( array( 'language' => $language, 'path' => './snippets/php-files.json' ), $contributes['snippets'], true ) ) {
+		fail( "php-files.json is not registered for $language" );
+	}
+}
+// Without this, Emmet comes first and Tab inserts <ef-block></ef-block>.
+if ( 'top' !== ( $contributes['configurationDefaults']['[php]']['editor.snippetSuggestions'] ?? '' ) ) {
+	fail( 'snippets do not come before Emmet in PHP files' );
 }
 
 // The README is the Marketplace page: it lists every prefix.
