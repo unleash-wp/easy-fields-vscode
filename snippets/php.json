@@ -347,16 +347,17 @@
 			"\t'unleashwp_fields_types',",
 			"\tfunction ( \\$types ) {",
 			"\t\t\\$types['${1:acme/stars}'] = array(",
-			"\t\t\t'attribute_type' => '${2|string,integer,number,boolean,array,object|}',",
+			"\t\t\t'attribute_type' => 'string',",
 			"\t\t\t'options'        => array(),",
-			"\t\t\t'script'         => '${3:acme-stars}',",
-			"\t\t\t'sanitize'       => fn( \\$value, \\$options ) => ${4:sanitize_text_field( (string) \\$value )},",
+			"\t\t\t'script'         => '${2:acme-stars}',",
+			"\t\t\t'toolbar'        => ${3|false,true|},",
+			"\t\t\t'sanitize'       => fn( \\$value, \\$options ) => is_scalar( \\$value ) ? sanitize_text_field( (string) \\$value ) : '',",
 			"\t\t);",
 			"\t\treturn \\$types;",
 			"\t}",
 			");$0"
 		],
-		"description": "Register a field type of your own"
+		"description": "Register a field type of your own that stores text"
 	},
 	"Easy Fields: script of a field type": {
 		"prefix": "ef-type-script",
@@ -386,13 +387,21 @@
 			"\t},",
 			"\t10,",
 			"\t2",
+			");",
+			"add_action(",
+			"\t'init',",
+			"\tfunction () {",
+			"\t\t// The script of the type comes first, easy-fields-media for image.",
+			"\t\twp_register_script( '${5:acme-image-ratio}', plugins_url( '${6:image-ratio.js}', __FILE__ ), array( '${7:easy-fields-media}', 'wp-element', 'wp-hooks' ), '${8:1.0.0}', true );",
+			"\t}",
 			");$0"
 		],
 		"description": "Add an option and a script to an existing field type"
 	},
-	"Easy Fields: script of a JavaScript block": {
-		"prefix": "ef-controls-script",
+	"Easy Fields: JavaScript block in PHP": {
+		"prefix": "ef-block-js",
 		"scope": "php",
+		"description": "Register the block of ef-js-block with its script",
 		"body": [
 			"add_action(",
 			"\t'init',",
@@ -402,11 +411,21 @@
 			"\t\t\t\\$deps[] = 'unleashwp-fields-controls';",
 			"\t\t}",
 			"\t\twp_register_script( '${1:acme-quote}', plugins_url( '${2:quote.js}', __FILE__ ), \\$deps, '${3:1.0.0}', true );",
+			"\t\tregister_block_type(",
+			"\t\t\t'${4:acme/quote}',",
+			"\t\t\tarray(",
+			"\t\t\t\t'api_version'           => 3,",
+			"\t\t\t\t'title'                 => '${5:Quote}',",
+			"\t\t\t\t'category'              => '${6|text,design,media,widgets,theme,embed|}',",
+			"\t\t\t\t'editor_script_handles' => array( '${1:acme-quote}' ),",
+			"\t\t\t\t'attributes'            => array( '${7:quote}' => array( 'type' => 'string' ) ),",
+			"\t\t\t\t'render_callback'       => fn( \\$attributes ) => sprintf( '<p %s>%s</p>', get_block_wrapper_attributes(), esc_html( \\$attributes['${7:quote}'] ?? '' ) ),",
+			"\t\t\t)",
+			"\t\t);",
 			"\t},",
 			"\t20",
 			");$0"
-		],
-		"description": "Register a block script that uses Easy Fields fields"
+		]
 	},
 	"Easy Fields: library window assets": {
 		"prefix": "ef-ui-assets",
@@ -455,7 +474,7 @@
 			"add_filter(",
 			"\t'unleashwp_fields_visible',",
 			"\tfunction ( \\$visible, \\$name, \\$field, \\$data, \\$by_rules ) {",
-			"\t\treturn ${1:\\$by_rules};",
+			"\t\treturn \\$visible && ${1:\\$by_rules};",
 			"\t},",
 			"\t10,",
 			"\t5",
@@ -488,8 +507,8 @@
 			"add_filter(",
 			"\t'unleashwp_fields_toolbar',",
 			"\tfunction ( \\$settings, \\$attribute, \\$block_name ) {",
-			"\t\tif ( '${1:acme/card}' === \\$block_name && '${2:url}' === \\$attribute ) {",
-			"\t\t\t\\$settings['group'] = '${3|block,inline,other,parent|}';",
+			"\t\tif ( is_array( \\$settings ) && '${1:acme/card}' === \\$block_name && '${2:url}' === \\$attribute ) {",
+			"\t\t\t\\$settings['group'] = '${3|block,inline,other,parent|}'; // Return false to keep the field out.",
 			"\t\t}",
 			"\t\treturn \\$settings;",
 			"\t},",

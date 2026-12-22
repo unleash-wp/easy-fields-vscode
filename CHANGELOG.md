@@ -12,6 +12,7 @@ follow [Semantic Versioning](https://semver.org/).
   and for the library window.
 - PHP snippets for registering and extending field types and for the hooks of
   Easy Fields.
+- Snippets come before Emmet in JSX and TSX files too.
 
 ## [0.1.0] - 2026-12-22
 
@@ -22,4 +23,4 @@ follow [Semantic Versioning](https://semver.org/).
 - Snippets for conditions, post fields, field groups and options pages.
 - Snippets for adding fields to other blocks and for block folders of a plugin.
 - Snippets for reading and writing values.
-- Snippets come before Emmet in the suggestions of PHP files.
+- Snippets work in empty PHP files and come before Emmet in PHP files.

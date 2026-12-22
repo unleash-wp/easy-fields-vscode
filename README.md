@@ -26,7 +26,7 @@ the snippets insert. The field panel at the end is a screenshot of Easy Fields.
 Or use the command line with the name of the file you downloaded:
 
 ```sh
-code --install-extension easy-fields-snippets-0.1.0.vsix
+code --install-extension easy-fields-snippets-0.2.0.vsix
 ```
 
 The extension is not in the Marketplace yet. A version installed from a file
@@ -128,10 +128,10 @@ inserts the snippet and not an HTML tag from Emmet. To change that, set
 
 | Prefix | Inserts | Goes into |
 |---|---|---|
-| `ef-type` | Register a field type of your own | your plugin file |
+| `ef-type` | Register a field type of your own that stores text | your plugin file |
 | `ef-type-script` | Register the editor script of a field type | your plugin file |
 | `ef-type-extend` | Add an option and a script to an existing field type | your plugin file |
-| `ef-controls-script` | Register a block script that uses Easy Fields fields | your plugin file |
+| `ef-block-js` | Register the block of ef-js-block with its script | your plugin file |
 | `ef-ui-assets` | Load the script and style of the library window | your enqueue function |
 | `ef-hook-loaded` | Run code once Easy Fields has loaded | your plugin file |
 | `ef-hook-value` | Change what easy_fields_get() gives | your plugin file |
@@ -150,14 +150,14 @@ project.
 
 | Prefix | Inserts | Goes into |
 |---|---|---|
-| `ef-js-type` | A field type of your own: component and registration | your editor script |
+| `ef-js-type` | Component of a field type that stores text, with ef-type in PHP | your editor script |
 | `ef-js-register` | Register the component of a field type | your editor script |
-| `ef-js-register-toolbar` | Register a component and its block toolbar variant | your editor script |
+| `ef-js-register-toolbar` | Register a component and its toolbar variant, the type needs 'toolbar' => true | your editor script |
 | `ef-js-get` | The component of a registered field type | your editor script |
 | `ef-js-wrap` | Extend the field of an existing type | your editor script |
 | `ef-js-control` | Draw a field in a block written in JavaScript | the script of your block |
 | `ef-js-toolbar-button` | Draw the toolbar variant of a field type | the script of your block |
-| `ef-js-block` | Edit function of a JavaScript block with an Easy Fields field | the script of your block |
+| `ef-js-block` | Editor part of a JavaScript block, registered in PHP with ef-block-js | the script of your block |
 | `ef-js-shown` | Whether the conditions of a field are met | your editor script |
 | `ef-js-library` | Full-screen window with search and tabs | your editor script |
 | `ef-js-grid` | Grid of items with preview and name | your editor script |
@@ -193,7 +193,7 @@ if ( ! empty( $link['url'] ) ) {
 ## Working on this repository
 
 ```sh
-php tests/check.php /path/to/wp-content/plugins/easy-fields
+php tests/check.php /path/to/a/git/checkout/of/easy-fields
 node tests/release.js
 node tools/listing/render.js
 ```
@@ -203,7 +203,7 @@ syntax, function and filter names, field types, options, unique prefixes and
 the tables above. The second command checks prefixes and the changelog. The
 third draws the images again and needs Playwright and ffmpeg.
 
-A tag such as `v0.1.0` on `main` builds the VSIX on GitHub and creates the
+A tag such as `v0.2.0` on `main` builds the VSIX on GitHub and creates the
 release with it.
 
 ## License

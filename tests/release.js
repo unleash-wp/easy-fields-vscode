@@ -42,6 +42,9 @@ if ( ! notes ) {
 if ( tag && tag !== 'v' + version ) {
 	fail( `tag ${ tag } does not match version ${ version }` );
 }
+if ( tag && /^\[[^\]]+\].*unreleased/i.test( section || '' ) ) {
+	fail( `CHANGELOG.md has no date for ${ version }` );
+}
 if ( notesFile && ! failed ) {
 	fs.writeFileSync( notesFile, notes + '\n' );
 }

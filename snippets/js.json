@@ -19,7 +19,7 @@
 			"\twindow.unleashwp.fields.register( '${2:acme/stars}', ${1:Stars} );",
 			"} )( window.wp );"
 		],
-		"description": "A field type of your own: component and registration"
+		"description": "Component of a field type that stores text, with ef-type in PHP"
 	},
 	"Easy Fields: register a field type": {
 		"prefix": "ef-js-register",
@@ -35,7 +35,7 @@
 		"body": [
 			"window.unleashwp.fields.register( '${1:acme/stars}', ${2:Stars}, { toolbar: ${3:StarsToolbar} } );$0"
 		],
-		"description": "Register a component and its block toolbar variant"
+		"description": "Register a component and its toolbar variant, the type needs 'toolbar' => true"
 	},
 	"Easy Fields: get a field type component": {
 		"prefix": "ef-js-get",
@@ -59,13 +59,14 @@
 		"prefix": "ef-js-control",
 		"scope": "javascript,javascriptreact,typescript,typescriptreact",
 		"body": [
-			"wp.element.createElement( window.unleashwp.fields.Control, {",
-			"\ttype: '${1:image}',",
-			"\tlabel: '${2:Image}',",
-			"\tvalue: attributes.${3:image},",
-			"\tonChange: ( value ) => setAttributes( { ${3:image}: value } ),",
-			"\toptions: {${4}},",
-			"} )$0"
+			"window.unleashwp && window.unleashwp.fields &&",
+			"\twp.element.createElement( window.unleashwp.fields.Control, {",
+			"\t\ttype: '${1:image}',",
+			"\t\tlabel: '${2:Image}',",
+			"\t\tvalue: attributes.${3:image},",
+			"\t\tonChange: ( value ) => setAttributes( { ${3:image}: value } ),",
+			"\t\toptions: {${4}},",
+			"\t} )$0"
 		],
 		"description": "Draw a field in a block written in JavaScript"
 	},
@@ -73,16 +74,17 @@
 		"prefix": "ef-js-toolbar-button",
 		"scope": "javascript,javascriptreact,typescript,typescriptreact",
 		"body": [
-			"wp.element.createElement(",
-			"\twp.blockEditor.BlockControls,",
-			"\tnull,",
-			"\twp.element.createElement( window.unleashwp.fields.ToolbarButton, {",
-			"\t\ttype: '${1:link}',",
-			"\t\tlabel: '${2:Link}',",
-			"\t\tvalue: attributes.${3:link},",
-			"\t\tonChange: ( value ) => setAttributes( { ${3:link}: value } ),",
-			"\t} )",
-			")$0"
+			"window.unleashwp && window.unleashwp.fields &&",
+			"\twp.element.createElement(",
+			"\t\twp.blockEditor.BlockControls,",
+			"\t\tnull,",
+			"\t\twp.element.createElement( window.unleashwp.fields.ToolbarButton, {",
+			"\t\t\ttype: '${1:link}',",
+			"\t\t\tlabel: '${2:Link}',",
+			"\t\t\tvalue: attributes.${3:link},",
+			"\t\t\tonChange: ( value ) => setAttributes( { ${3:link}: value } ),",
+			"\t\t} )",
+			"\t)$0"
 		],
 		"description": "Draw the toolbar variant of a field type"
 	},
@@ -122,7 +124,7 @@
 			"\t} );",
 			"} )( window.wp );"
 		],
-		"description": "Edit function of a JavaScript block with an Easy Fields field"
+		"description": "Editor part of a JavaScript block, registered in PHP with ef-block-js"
 	},
 	"Easy Fields: read conditions": {
 		"prefix": "ef-js-shown",

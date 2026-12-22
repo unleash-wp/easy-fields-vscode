@@ -2,7 +2,7 @@
 /**
  * Checks the snippets against the code of an installed Easy Fields plugin.
  *
- * Usage: php tests/check.php <path to the easy-fields plugin folder>
+ * Usage: php tests/check.php <path to a git checkout of easy-fields>
  *
  * @package easy-fields-vscode
  * @license GPL-2.0-or-later
@@ -11,7 +11,7 @@
 $root   = dirname( __DIR__ );
 $plugin = rtrim( $argv[1] ?? '', '/' );
 if ( ! is_file( $plugin . '/library/load.php' ) ) {
-	fwrite( STDERR, "Usage: php tests/check.php <path to the easy-fields plugin folder>\n" );
+	fwrite( STDERR, "Usage: php tests/check.php <path to a git checkout of easy-fields>\n" );
 	exit( 2 );
 }
 require __DIR__ . '/stubs.php';
@@ -162,6 +162,33 @@ foreach ( array_diff( $hooks[1], array( 'init' ) ) as $hook ) {
 	}
 }
 
+// Hook snippets take as many arguments as they name, and no more than the hook gives.
+foreach ( $snippets as $snippet ) {
+	$code = expand( $snippet['body'] );
+	if ( ! preg_match( "/^add_(?:filter|action)\\(\\s*'((?:easy|unleashwp)_fields_\\w+)',\\s*function \\( ([^)]*) \\)/", $code, $hook ) ) {
+		continue;
+	}
+	$named = substr_count( $hook[2], '$' );
+	$taken = preg_match( '/\n\t},\n\t\d+,\n\t(\d+)\n\);/', $code, $count ) ? (int) $count[1] : 1;
+	$given = 0;
+	if ( preg_match( "/^\\| `{$hook[1]}` \\| [^|]* \\| `([^`]*)`/m", $contract, $row ) ) {
+		$given = substr_count( $row[1], '$' );
+	}
+	if ( $named !== $taken || $named > $given ) {
+		fail( "{$snippet['prefix']} names $named arguments, takes $taken, {$hook[1]} gives $given" );
+	}
+}
+
+// The JavaScript block has its title and attributes from PHP: both name the same block and attribute.
+$prefixed = array_column( $snippets, null, 'prefix' );
+$block_php = expand( $prefixed['ef-block-js']['body'] );
+$block_js  = expand( array_column( $scripts, null, 'prefix' )['ef-js-block']['body'] );
+preg_match( "/registerBlockType\\( '([^']+)'/", $block_js, $name );
+preg_match( '/attributes\.(\w+)/', $block_js, $attribute );
+if ( ! str_contains( $block_php, "register_block_type(\n\t\t\t'{$name[1]}'" ) || ! str_contains( $block_php, "'{$attribute[1]}' => array( 'type'" ) ) {
+	fail( 'ef-block-js and ef-js-block do not fit together' );
+}
+
 // The README is the Marketplace page: it lists every prefix.
 $readme = file_get_contents( "$root/README.md" );
 foreach ( array_merge( $snippets, $scripts ) as $snippet ) {
@@ -200,6 +227,12 @@ foreach ( array_unique( $handles[1] ) as $handle ) {
 	if ( ! str_contains( $source, "'$handle'" ) ) {
 		fail( "the script handle $handle is not in the plugin" );
 	}
+}
+
+// The library takes the field type as the snippet writes it. Last, since it adds a type.
+eval( expand( $prefixed['ef-type']['body'] ) );
+if ( ! isset( \UnleashWP\Fields\types()['acme/stars']['sanitize'] ) ) {
+	fail( 'ef-type is not a field type the library takes' );
 }
 
 printf( "%d snippets, %d names: %d failed\n", count( $snippets ) + count( $scripts ), count( array_unique( $found[0] ) ), $fail );
