@@ -21,7 +21,8 @@ work on your site.
 ## Installation
 
 In Visual Studio Code, open the Extensions view, search for
-**Easy Fields Snippets** and choose **Install**.
+**Easy Fields Snippets** and choose **Install**. Or start from its page in the
+[Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=unleash-wp.easy-fields-snippets).
 
 To install from a file instead, download the `.vsix` from the
 [latest release](https://github.com/unleash-wp/easy-fields-vscode/releases/latest), open the menu
@@ -183,6 +184,7 @@ if ( ! empty( $link['url'] ) ) {
 ## More
 
 - [Handbook](https://support.unleash-wp.com/en/guides/easy-fields/introduction): how Easy Fields works.
+- [Snippets for VS Code](https://support.unleash-wp.com/en/guides/easy-fields/vscode-snippets): build your first block with the snippets.
 - [easy-fields-dev-setup](https://github.com/unleash-wp/easy-fields-dev-setup): theme templates to copy, with blocks, post
   fields and an options page.
 
