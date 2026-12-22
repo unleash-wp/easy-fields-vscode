@@ -12,28 +12,21 @@ the snippets insert. The field panel at the end is a screenshot of Easy Fields.
 
 ## Requirements
 
-- Visual Studio Code 1.75 or newer
-- Easy Fields 0.2.0 on your site, with WordPress 7.2+ and PHP 8.1+
+- Visual Studio Code 1.151 or newer
+- Easy Fields 0.2.0 or newer on your site, with WordPress 7.2+ and PHP 8.1+
 
 Easy Fields is not in the WordPress plugin directory yet. The snippets need it to
 work on your site.
 
 ## Installation
 
-1. Download the `.vsix` file from the
-   [latest release](https://github.com/unleash-wp/easy-fields-vscode/releases/latest).
-2. In Visual Studio Code, open the Extensions view.
-3. Open the menu with the three dots, choose **Install from VSIX...** and
-   select the file.
+In Visual Studio Code, open the Extensions view, search for
+**Easy Fields Snippets** and choose **Install**.
 
-Or use the command line with the name of the file you downloaded:
-
-```sh
-code --install-extension easy-fields-snippets-0.2.0.vsix
-```
-
-The extension is not in the Marketplace yet. A version installed from a file
-does not update itself.
+To install from a file instead, download the `.vsix` from the
+[latest release](https://github.com/unleash-wp/easy-fields-vscode/releases/latest), open the menu
+with the three dots in the Extensions view and choose **Install from VSIX...**.
+A version installed from a file does not update itself.
 
 ## Quick start
 
