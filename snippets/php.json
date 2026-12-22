@@ -338,5 +338,212 @@
 			"\\$${1:saved} = easy_fields_update_option( '${2:acme_phone}', '${3:value}' );$0"
 		],
 		"description": "Write an option field from your own code"
+	},
+	"Easy Fields: field type in PHP": {
+		"prefix": "ef-type",
+		"scope": "php",
+		"body": [
+			"add_filter(",
+			"\t'unleashwp_fields_types',",
+			"\tfunction ( \\$types ) {",
+			"\t\t\\$types['${1:acme/stars}'] = array(",
+			"\t\t\t'attribute_type' => '${2|string,integer,number,boolean,array,object|}',",
+			"\t\t\t'options'        => array(),",
+			"\t\t\t'script'         => '${3:acme-stars}',",
+			"\t\t\t'sanitize'       => fn( \\$value, \\$options ) => ${4:sanitize_text_field( (string) \\$value )},",
+			"\t\t);",
+			"\t\treturn \\$types;",
+			"\t}",
+			");$0"
+		],
+		"description": "Register a field type of your own"
+	},
+	"Easy Fields: script of a field type": {
+		"prefix": "ef-type-script",
+		"scope": "php",
+		"body": [
+			"add_action(",
+			"\t'init',",
+			"\tfunction () {",
+			"\t\twp_register_script( '${1:acme-stars}', plugins_url( '${2:acme-stars.js}', __FILE__ ), array( 'unleashwp-fields', 'wp-components', 'wp-element' ), '${3:1.0.0}', true );",
+			"\t}",
+			");$0"
+		],
+		"description": "Register the editor script of a field type"
+	},
+	"Easy Fields: extend a field type": {
+		"prefix": "ef-type-extend",
+		"scope": "php",
+		"body": [
+			"add_filter(",
+			"\t'unleashwp_fields_extend_type',",
+			"\tfunction ( \\$extension, \\$name ) {",
+			"\t\tif ( '${1:image}' === \\$name ) {",
+			"\t\t\t\\$extension['options']['${2:ratio}'] = array( 'type' => 'string', 'enum' => array( '${3:1:1}', '${4:16:9}' ) );",
+			"\t\t\t\\$extension['scripts'][] = '${5:acme-image-ratio}';",
+			"\t\t}",
+			"\t\treturn \\$extension;",
+			"\t},",
+			"\t10,",
+			"\t2",
+			");$0"
+		],
+		"description": "Add an option and a script to an existing field type"
+	},
+	"Easy Fields: script of a JavaScript block": {
+		"prefix": "ef-controls-script",
+		"scope": "php",
+		"body": [
+			"add_action(",
+			"\t'init',",
+			"\tfunction () {",
+			"\t\t\\$deps = array( 'wp-blocks', 'wp-block-editor', 'wp-components', 'wp-element' );",
+			"\t\tif ( wp_script_is( 'unleashwp-fields-controls', 'registered' ) ) {",
+			"\t\t\t\\$deps[] = 'unleashwp-fields-controls';",
+			"\t\t}",
+			"\t\twp_register_script( '${1:acme-quote}', plugins_url( '${2:quote.js}', __FILE__ ), \\$deps, '${3:1.0.0}', true );",
+			"\t},",
+			"\t20",
+			");$0"
+		],
+		"description": "Register a block script that uses Easy Fields fields"
+	},
+	"Easy Fields: library window assets": {
+		"prefix": "ef-ui-assets",
+		"scope": "php",
+		"body": [
+			"wp_enqueue_script( 'unleashwp-fields-ui' );",
+			"wp_enqueue_style( 'unleashwp-fields-ui' );$0"
+		],
+		"description": "Load the script and style of the library window"
+	},
+	"Easy Fields: action after loading": {
+		"prefix": "ef-hook-loaded",
+		"scope": "php",
+		"body": [
+			"add_action(",
+			"\t'unleashwp_fields_loaded',",
+			"\tfunction ( \\$version ) {",
+			"\t\t$0",
+			"\t}",
+			");"
+		],
+		"description": "Run code once Easy Fields has loaded"
+	},
+	"Easy Fields: filter a value": {
+		"prefix": "ef-hook-value",
+		"scope": "php",
+		"body": [
+			"add_filter(",
+			"\t'unleashwp_fields_value',",
+			"\tfunction ( \\$value, \\$name, \\$type, \\$block_name, \\$args ) {",
+			"\t\tif ( '${1:title}' === \\$name ) {",
+			"\t\t\t\\$value = ${2:\\$value};",
+			"\t\t}",
+			"\t\treturn \\$value;",
+			"\t},",
+			"\t10,",
+			"\t5",
+			");$0"
+		],
+		"description": "Change what easy_fields_get() gives"
+	},
+	"Easy Fields: filter the visibility of a value": {
+		"prefix": "ef-hook-visible",
+		"scope": "php",
+		"body": [
+			"add_filter(",
+			"\t'unleashwp_fields_visible',",
+			"\tfunction ( \\$visible, \\$name, \\$field, \\$data, \\$by_rules ) {",
+			"\t\treturn ${1:\\$by_rules};",
+			"\t},",
+			"\t10,",
+			"\t5",
+			");$0"
+		],
+		"description": "Hide a value on the page when its conditions are not met"
+	},
+	"Easy Fields: filter the check of a value": {
+		"prefix": "ef-hook-validate",
+		"scope": "php",
+		"body": [
+			"add_filter(",
+			"\t'easy_fields_validate_value',",
+			"\tfunction ( \\$result, \\$value, \\$field, \\$context ) {",
+			"\t\tif ( '${1:price}' === \\$field['name'] && ${2:\\$value < 0} ) {",
+			"\t\t\treturn new WP_Error( '${3:acme_price}', '${4:Enter a price of 0 or more.}' );",
+			"\t\t}",
+			"\t\treturn \\$result;",
+			"\t},",
+			"\t10,",
+			"\t4",
+			");$0"
+		],
+		"description": "Refuse a value of a post field or option"
+	},
+	"Easy Fields: filter a toolbar field": {
+		"prefix": "ef-hook-toolbar",
+		"scope": "php",
+		"body": [
+			"add_filter(",
+			"\t'unleashwp_fields_toolbar',",
+			"\tfunction ( \\$settings, \\$attribute, \\$block_name ) {",
+			"\t\tif ( '${1:acme/card}' === \\$block_name && '${2:url}' === \\$attribute ) {",
+			"\t\t\t\\$settings['group'] = '${3|block,inline,other,parent|}';",
+			"\t\t}",
+			"\t\treturn \\$settings;",
+			"\t},",
+			"\t10,",
+			"\t3",
+			");$0"
+		],
+		"description": "Move a field in the block toolbar or keep it out"
+	},
+	"Easy Fields: filter the bindable fields": {
+		"prefix": "ef-hook-bindable",
+		"scope": "php",
+		"body": [
+			"add_filter(",
+			"\t'easy_fields_bindable_attributes',",
+			"\tfunction ( \\$names, \\$block_type, \\$attributes ) {",
+			"\t\treturn array_values( array_diff( \\$names, array( '${1:title}' ) ) );",
+			"\t},",
+			"\t10,",
+			"\t3",
+			");$0"
+		],
+		"description": "Choose the fields block bindings may fill"
+	},
+	"Easy Fields: filter a stored date or link in PHP": {
+		"prefix": "ef-hook-stored-value",
+		"scope": "php",
+		"body": [
+			"add_filter(",
+			"\t'easy_fields_stored_value',",
+			"\tfunction ( \\$value, \\$type ) {",
+			"\t\tif ( '${1|date_picker,link|}' === \\$type ) {",
+			"\t\t\t\\$value = ${2:\\$value};",
+			"\t\t}",
+			"\t\treturn \\$value;",
+			"\t},",
+			"\t10,",
+			"\t2",
+			");$0"
+		],
+		"description": "Read a date or link another plugin stored"
+	},
+	"Easy Fields: filter the media field types": {
+		"prefix": "ef-hook-media",
+		"scope": "php",
+		"body": [
+			"add_filter(",
+			"\t'unleashwp_fields_media_components',",
+			"\tfunction ( \\$components ) {",
+			"\t\t\\$components[] = '${1:acme/gallery}';",
+			"\t\treturn \\$components;",
+			"\t}",
+			");$0"
+		],
+		"description": "Load the media library for your field type"
 	}
 }

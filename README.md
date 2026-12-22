@@ -1,7 +1,7 @@
 ![Easy Fields: snippets for Visual Studio Code](https://raw.githubusercontent.com/unleash-wp/easy-fields-vscode/main/images/header.png)
 
-PHP snippets for developers who build blocks, post fields and options pages
-with [Easy Fields](https://support.unleash-wp.com/en/guides/easy-fields/introduction), real fields for the PHP-only blocks of WordPress.
+PHP and JavaScript snippets for developers who build blocks, post fields and
+options pages with [Easy Fields](https://support.unleash-wp.com/en/guides/easy-fields/introduction), real fields for the PHP-only blocks of WordPress.
 Type a prefix, press Tab and fill in the blanks. All field types come with
 their options, so you do not have to look them up.
 
@@ -43,9 +43,9 @@ does not update itself.
 
 Open a page, add your block and fill in its fields.
 
-The extension lists snippets first in the suggestions of PHP files, so Tab
+The extension lists snippets first in the suggestions of PHP, JSX and TSX files, so Tab
 inserts the snippet and not an HTML tag from Emmet. To change that, set
-`editor.snippetSuggestions` for `[php]` in your settings.
+`editor.snippetSuggestions` for the language, such as `[php]`, in your settings.
 
 ## Snippets
 
@@ -123,6 +123,48 @@ inserts the snippet and not an HTML tag from Emmet. To change that, set
 | `ef-get-post` | Print a post field | a template |
 | `ef-get-option` | Print an option field | a template |
 | `ef-update-option` | Write an option field | your own PHP code |
+
+### Your own field types and hooks in PHP
+
+| Prefix | Inserts | Goes into |
+|---|---|---|
+| `ef-type` | Register a field type of your own | your plugin file |
+| `ef-type-script` | Register the editor script of a field type | your plugin file |
+| `ef-type-extend` | Add an option and a script to an existing field type | your plugin file |
+| `ef-controls-script` | Register a block script that uses Easy Fields fields | your plugin file |
+| `ef-ui-assets` | Load the script and style of the library window | your enqueue function |
+| `ef-hook-loaded` | Run code once Easy Fields has loaded | your plugin file |
+| `ef-hook-value` | Change what easy_fields_get() gives | your plugin file |
+| `ef-hook-visible` | Hide a value on the page when its conditions are not met | your plugin file |
+| `ef-hook-validate` | Refuse a value of a post field or option | your plugin file |
+| `ef-hook-toolbar` | Move a field in the block toolbar or keep it out | your plugin file |
+| `ef-hook-bindable` | Choose the fields block bindings may fill | your plugin file |
+| `ef-hook-stored-value` | Read a date or link another plugin stored | your plugin file |
+| `ef-hook-media` | Load the media library for your field type | your plugin file |
+
+### JavaScript
+
+These work in JavaScript, JSX, TypeScript and TSX files, without a build step.
+TypeScript does not know `window.unleashwp` and `wp`, so declare them in your
+project.
+
+| Prefix | Inserts | Goes into |
+|---|---|---|
+| `ef-js-type` | A field type of your own: component and registration | your editor script |
+| `ef-js-register` | Register the component of a field type | your editor script |
+| `ef-js-register-toolbar` | Register a component and its block toolbar variant | your editor script |
+| `ef-js-get` | The component of a registered field type | your editor script |
+| `ef-js-wrap` | Extend the field of an existing type | your editor script |
+| `ef-js-control` | Draw a field in a block written in JavaScript | the script of your block |
+| `ef-js-toolbar-button` | Draw the toolbar variant of a field type | the script of your block |
+| `ef-js-block` | Edit function of a JavaScript block with an Easy Fields field | the script of your block |
+| `ef-js-shown` | Whether the conditions of a field are met | your editor script |
+| `ef-js-library` | Full-screen window with search and tabs | your editor script |
+| `ef-js-grid` | Grid of items with preview and name | your editor script |
+| `ef-js-loading` | Loading state of the library window | your editor script |
+| `ef-js-empty` | Empty state of the library window | your editor script |
+| `ef-js-dynamic-input` | Add something beside the input of a dynamic field | your editor script |
+| `ef-js-stored-value` | Read a date or link another plugin stored | your editor script |
 
 ## Examples
 

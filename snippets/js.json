@@ -1,0 +1,207 @@
+{
+	"Easy Fields: field type component": {
+		"prefix": "ef-js-type",
+		"scope": "javascript,javascriptreact,typescript,typescriptreact",
+		"body": [
+			"( function ( wp ) {",
+			"\tconst el = wp.element.createElement;",
+			"",
+			"\tfunction ${1:Stars}( { data, field, onChange } ) {",
+			"\t\treturn el( wp.components.TextControl, {",
+			"\t\t\tlabel: field.label,",
+			"\t\t\thideLabelFromVision: true,",
+			"\t\t\tvalue: String( data[ field.id ] ?? '' ),",
+			"\t\t\tonChange: ( value ) => onChange( { [ field.id ]: value } ),",
+			"\t\t\t__next40pxDefaultSize: true,",
+			"\t\t} );$0",
+			"\t}",
+			"",
+			"\twindow.unleashwp.fields.register( '${2:acme/stars}', ${1:Stars} );",
+			"} )( window.wp );"
+		],
+		"description": "A field type of your own: component and registration"
+	},
+	"Easy Fields: register a field type": {
+		"prefix": "ef-js-register",
+		"scope": "javascript,javascriptreact,typescript,typescriptreact",
+		"body": [
+			"window.unleashwp.fields.register( '${1:acme/stars}', ${2:Stars} );$0"
+		],
+		"description": "Register the component of a field type"
+	},
+	"Easy Fields: register a field type with a toolbar variant": {
+		"prefix": "ef-js-register-toolbar",
+		"scope": "javascript,javascriptreact,typescript,typescriptreact",
+		"body": [
+			"window.unleashwp.fields.register( '${1:acme/stars}', ${2:Stars}, { toolbar: ${3:StarsToolbar} } );$0"
+		],
+		"description": "Register a component and its block toolbar variant"
+	},
+	"Easy Fields: get a field type component": {
+		"prefix": "ef-js-get",
+		"scope": "javascript,javascriptreact,typescript,typescriptreact",
+		"body": [
+			"const ${1:ImageField} = window.unleashwp.fields.get( '${2:image}' );$0"
+		],
+		"description": "The component of a registered field type"
+	},
+	"Easy Fields: wrap a field type component": {
+		"prefix": "ef-js-wrap",
+		"scope": "javascript,javascriptreact,typescript,typescriptreact",
+		"body": [
+			"wp.hooks.addFilter( 'unleashwp.fields.component', '${1:acme/image-ratio}', ( Component, name ) =>",
+			"\t'${2:image}' !== name ? Component : ( props ) => wp.element.createElement( Component, props )$0",
+			");"
+		],
+		"description": "Extend the field of an existing type"
+	},
+	"Easy Fields: field in your own block": {
+		"prefix": "ef-js-control",
+		"scope": "javascript,javascriptreact,typescript,typescriptreact",
+		"body": [
+			"wp.element.createElement( window.unleashwp.fields.Control, {",
+			"\ttype: '${1:image}',",
+			"\tlabel: '${2:Image}',",
+			"\tvalue: attributes.${3:image},",
+			"\tonChange: ( value ) => setAttributes( { ${3:image}: value } ),",
+			"\toptions: {${4}},",
+			"} )$0"
+		],
+		"description": "Draw a field in a block written in JavaScript"
+	},
+	"Easy Fields: field in the block toolbar": {
+		"prefix": "ef-js-toolbar-button",
+		"scope": "javascript,javascriptreact,typescript,typescriptreact",
+		"body": [
+			"wp.element.createElement(",
+			"\twp.blockEditor.BlockControls,",
+			"\tnull,",
+			"\twp.element.createElement( window.unleashwp.fields.ToolbarButton, {",
+			"\t\ttype: '${1:link}',",
+			"\t\tlabel: '${2:Link}',",
+			"\t\tvalue: attributes.${3:link},",
+			"\t\tonChange: ( value ) => setAttributes( { ${3:link}: value } ),",
+			"\t} )",
+			")$0"
+		],
+		"description": "Draw the toolbar variant of a field type"
+	},
+	"Easy Fields: block with a field": {
+		"prefix": "ef-js-block",
+		"scope": "javascript,javascriptreact,typescript,typescriptreact",
+		"body": [
+			"( function ( wp ) {",
+			"\tconst el = wp.element.createElement;",
+			"\tconst { InspectorControls, useBlockProps } = wp.blockEditor;",
+			"",
+			"\twp.blocks.registerBlockType( '${1:acme/quote}', {",
+			"\t\tedit( { attributes, setAttributes } ) {",
+			"\t\t\tconst fields = window.unleashwp && window.unleashwp.fields;",
+			"\t\t\treturn el(",
+			"\t\t\t\t'div',",
+			"\t\t\t\tuseBlockProps(),",
+			"\t\t\t\tfields &&",
+			"\t\t\t\t\tel(",
+			"\t\t\t\t\t\tInspectorControls,",
+			"\t\t\t\t\t\tnull,",
+			"\t\t\t\t\t\tel(",
+			"\t\t\t\t\t\t\twp.components.PanelBody,",
+			"\t\t\t\t\t\t\t{ title: '${2:Settings}' },",
+			"\t\t\t\t\t\t\tel( fields.Control, {",
+			"\t\t\t\t\t\t\t\ttype: '${3:textarea}',",
+			"\t\t\t\t\t\t\t\tlabel: '${4:Quote}',",
+			"\t\t\t\t\t\t\t\tvalue: attributes.${5:quote},",
+			"\t\t\t\t\t\t\t\tonChange: ( value ) => setAttributes( { ${5:quote}: value } ),",
+			"\t\t\t\t\t\t\t} )",
+			"\t\t\t\t\t\t)",
+			"\t\t\t\t\t),",
+			"\t\t\t\tattributes.${5:quote}$0",
+			"\t\t\t);",
+			"\t\t},",
+			"\t\tsave: () => null,",
+			"\t} );",
+			"} )( window.wp );"
+		],
+		"description": "Edit function of a JavaScript block with an Easy Fields field"
+	},
+	"Easy Fields: read conditions": {
+		"prefix": "ef-js-shown",
+		"scope": "javascript,javascriptreact,typescript,typescriptreact",
+		"body": [
+			"const ${1:visible} = window.unleashwp.fields.shown( ${2:conditions}, ${3:attributes} );$0"
+		],
+		"description": "Whether the conditions of a field are met"
+	},
+	"Easy Fields: library window": {
+		"prefix": "ef-js-library",
+		"scope": "javascript,javascriptreact,typescript,typescriptreact",
+		"body": [
+			"wp.element.createElement(",
+			"\twindow.unleashwp.ui.LibraryModal,",
+			"\t{",
+			"\t\ttitle: '${1:Choose an item}',",
+			"\t\tonClose: () => ${2:setOpen}( false ),",
+			"\t\tsearch: ${3:search},",
+			"\t\tonSearch: ${4:setSearch},",
+			"\t\tsearchLabel: '${5:Search}',",
+			"\t\ttabs: [ { name: '${6:all}', title: '${7:All}' } ],",
+			"\t\tselected: ${8:tab},",
+			"\t\tonSelect: ${9:setTab},",
+			"\t\ttabsLabel: '${10:Categories}',",
+			"\t},",
+			"\t${11:panel}",
+			")$0"
+		],
+		"description": "Full-screen window with search and tabs"
+	},
+	"Easy Fields: item grid": {
+		"prefix": "ef-js-grid",
+		"scope": "javascript,javascriptreact,typescript,typescriptreact",
+		"body": [
+			"wp.element.createElement( window.unleashwp.ui.ItemGrid, {",
+			"\titems: ${1:items}, // [ { key, label, media } ]",
+			"\tvalue: ${2:value},",
+			"\tonPick: ( key ) => ${3:onPick}( key ),",
+			"\tlabel: '${4:Items}',",
+			"\tmoreLabel: '${5:Load more}',",
+			"} )$0"
+		],
+		"description": "Grid of items with preview and name"
+	},
+	"Easy Fields: loading state": {
+		"prefix": "ef-js-loading",
+		"scope": "javascript,javascriptreact,typescript,typescriptreact",
+		"body": [
+			"wp.element.createElement( window.unleashwp.ui.Loading, { label: '${1:Loading}' } )$0"
+		],
+		"description": "Loading state of the library window"
+	},
+	"Easy Fields: empty state": {
+		"prefix": "ef-js-empty",
+		"scope": "javascript,javascriptreact,typescript,typescriptreact",
+		"body": [
+			"wp.element.createElement( window.unleashwp.ui.Empty, null, '${1:Nothing found.}' )$0"
+		],
+		"description": "Empty state of the library window"
+	},
+	"Easy Fields: filter the input of a dynamic field": {
+		"prefix": "ef-js-dynamic-input",
+		"scope": "javascript,javascriptreact,typescript,typescriptreact",
+		"body": [
+			"wp.hooks.addFilter( 'easyFields.dynamicInput', '${1:acme/dynamic-input}', ( control, { attribute, sources, bound } ) =>",
+			"\twp.element.createElement( wp.element.Fragment, null, control$0 )",
+			");"
+		],
+		"description": "Add something beside the input of a dynamic field"
+	},
+	"Easy Fields: filter a stored date or link": {
+		"prefix": "ef-js-stored-value",
+		"scope": "javascript,javascriptreact,typescript,typescriptreact",
+		"body": [
+			"wp.hooks.addFilter( 'easyFields.storedValue', '${1:acme/stored-value}', ( value, type ) =>",
+			"\t'${2|date_picker,link|}' === type ? value$0 : value",
+			");"
+		],
+		"description": "Read a date or link another plugin stored"
+	}
+}

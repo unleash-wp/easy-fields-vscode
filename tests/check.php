@@ -63,7 +63,7 @@ function check_block( array $args, string $what ): void {
 }
 
 // Every JSON file parses.
-foreach ( array( 'package.json', 'snippets/php.json', 'snippets/php-files.json' ) as $file ) {
+foreach ( array( 'package.json', 'snippets/php.json', 'snippets/php-files.json', 'snippets/js.json' ) as $file ) {
 	if ( ! is_array( json_decode( file_get_contents( "$root/$file" ), true ) ) ) {
 		fail( "$file is no JSON" );
 	}
@@ -73,6 +73,7 @@ foreach ( array( 'package.json', 'snippets/php.json', 'snippets/php-files.json' 
 $inline   = json_decode( file_get_contents( "$root/snippets/php.json" ), true );
 $files    = json_decode( file_get_contents( "$root/snippets/php-files.json" ), true );
 $snippets = array_merge( $inline, $files );
+$scripts  = json_decode( file_get_contents( "$root/snippets/js.json" ), true );
 $types    = array();
 $texts    = '';
 foreach ( array_count_values( array_column( $snippets, 'prefix' ) ) as $prefix => $count ) {
@@ -121,9 +122,49 @@ if ( 'top' !== ( $contributes['configurationDefaults']['[php]']['editor.snippetS
 	fail( 'snippets do not come before Emmet in PHP files' );
 }
 
+// JavaScript: syntax, and only names the contract gives to other plugins.
+$tmp = sys_get_temp_dir() . '/ef-snippet-' . getmypid() . '.js';
+$js  = '';
+foreach ( $scripts as $snippet ) {
+	$code = expand( $snippet['body'] );
+	$js  .= $code;
+	file_put_contents( $tmp, "( attributes, setAttributes ) => {\n$code\n};" );
+	exec( 'node --check ' . escapeshellarg( $tmp ) . ' 2>&1', $out, $status );
+	if ( 0 !== $status ) {
+		fail( "{$snippet['prefix']}: " . implode( ' ', $out ) );
+	}
+	$out = array();
+}
+unlink( $tmp );
+$contract = is_file( "$plugin/docs/contracts.md" ) ? file_get_contents( "$plugin/docs/contracts.md" ) : '';
+if ( '' === $contract ) {
+	fail( 'docs/contracts.md is missing, use a checkout of the plugin' );
+}
+// The contract names these too, but as internal or as part of another plugin.
+$closed = array( 'FieldPanels', 'syncRequired', 'RowList', 'RowSubField', 'PlainField' );
+preg_match_all( '/\b(?:unleashwp\.)?(fields|ui)\.([A-Za-z]+)/', $js, $members, PREG_SET_ORDER );
+foreach ( $members as $member ) {
+	// The filter name unleashwp.fields.component is checked with the hooks.
+	if ( 'component' !== $member[2] && ( in_array( $member[2], $closed, true ) || ! str_contains( $contract, "unleashwp.{$member[1]}.{$member[2]}(" ) ) ) {
+		fail( "unleashwp.{$member[1]}.{$member[2]} is not public" );
+	}
+}
+preg_match_all( "/addFilter\( '([^']+)'/", $js, $hooks );
+foreach ( $hooks[1] as $hook ) {
+	if ( ! str_contains( $contract, "`$hook`" ) ) {
+		fail( "the JavaScript filter $hook is not public" );
+	}
+}
+preg_match_all( "/add_(?:filter|action)\(\s*'([^']+)'/", $texts, $hooks );
+foreach ( array_diff( $hooks[1], array( 'init' ) ) as $hook ) {
+	if ( ! preg_match( "/^\| `$hook` \| (?!.*\bPro\)).*$/m", $contract ) && ! in_array( $hook, array( 'easy_fields_block_folders' ), true ) ) {
+		fail( "the hook $hook is not public" );
+	}
+}
+
 // The README is the Marketplace page: it lists every prefix.
 $readme = file_get_contents( "$root/README.md" );
-foreach ( $snippets as $snippet ) {
+foreach ( array_merge( $snippets, $scripts ) as $snippet ) {
 	if ( ! str_contains( $readme, "| `{$snippet['prefix']}` |" ) ) {
 		fail( "README.md has no row for {$snippet['prefix']}" );
 	}
@@ -146,12 +187,20 @@ foreach ( new RecursiveIteratorIterator( new RecursiveDirectoryIterator( $plugin
 foreach ( array( 'README.md' ) as $file ) {
 	$texts .= file_get_contents( "$root/$file" );
 }
-preg_match_all( '/\beasy_fields_[a-z_]*[a-z]\b/', $texts, $found );
+preg_match_all( '/\b(?:easy|unleashwp)_fields_[a-z_]*[a-z]\b/', $texts, $found );
 foreach ( array_unique( $found[0] ) as $name ) {
 	if ( ! preg_match( "/function $name\\(|'$name'/", $source ) ) {
 		fail( "$name is not in the plugin" );
 	}
 }
 
-printf( "%d snippets, %d names: %d failed\n", count( $snippets ), count( array_unique( $found[0] ) ), $fail );
+// Script handles exist in the plugin.
+preg_match_all( "/'(unleashwp-fields[a-z-]*)'/", $texts, $handles );
+foreach ( array_unique( $handles[1] ) as $handle ) {
+	if ( ! str_contains( $source, "'$handle'" ) ) {
+		fail( "the script handle $handle is not in the plugin" );
+	}
+}
+
+printf( "%d snippets, %d names: %d failed\n", count( $snippets ) + count( $scripts ), count( array_unique( $found[0] ) ), $fail );
 exit( $fail ? 1 : 0 );
