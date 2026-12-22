@@ -203,7 +203,7 @@ inserts:
 ```php
 $link = (array) easy_fields_get( 'url', $block, array( 'format' => 'array' ) );
 if ( ! empty( $link['url'] ) ) {
-	printf( '<a href="%s">%s</a>', esc_url( $link['url'] ), esc_html( '' !== $link['title'] ? $link['title'] : $link['url'] ) );
+	printf( '<a href="%s"%s>%s</a>', esc_url( $link['url'] ), $link['target'] ? ' target="_blank" rel="noopener"' : '', esc_html( '' !== $link['title'] ? $link['title'] : $link['url'] ) );
 }
 ```
 

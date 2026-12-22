@@ -197,6 +197,11 @@ foreach ( $twig as $snippet ) {
 		}
 	}
 }
+foreach ( array_merge( $snippets, $twig ) as $snippet ) {
+	if ( str_ends_with( $snippet['prefix'], '-get-link' ) && ! str_contains( expand( $snippet['body'] ), 'target="_blank"' ) ) {
+		fail( "{$snippet['prefix']} drops the new tab an editor chose" );
+	}
+}
 $languages = array_column( $contributes['languages'] ?? array(), 'extensions', 'id' );
 // VS Code drops snippets of a language nobody registers, and it has no Twig of its own.
 if ( array( '.twig' ) !== ( $languages['twig'] ?? null ) ) {

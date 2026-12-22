@@ -310,10 +310,10 @@
 		"body": [
 			"\\$${1:link} = (array) easy_fields_get( '${2:url}', \\$block, array( 'format' => 'array' ) );",
 			"if ( ! empty( \\$${1:link}['url'] ) ) {",
-			"\tprintf( '<a href=\"%s\">%s</a>', esc_url( \\$${1:link}['url'] ), esc_html( '' !== \\$${1:link}['title'] ? \\$${1:link}['title'] : \\$${1:link}['url'] ) );$0",
+			"\tprintf( '<a href=\"%s\"%s>%s</a>', esc_url( \\$${1:link}['url'] ), \\$${1:link}['target'] ? ' target=\"_blank\" rel=\"noopener\"' : '', esc_html( '' !== \\$${1:link}['title'] ? \\$${1:link}['title'] : \\$${1:link}['url'] ) );$0",
 			"}"
 		],
-		"description": "Link field as address and title"
+		"description": "Link field as address and title, in a new tab if the editor chose it"
 	},
 	"Easy Fields: get post field": {
 		"prefix": "ef-get-post",

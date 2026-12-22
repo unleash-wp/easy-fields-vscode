@@ -4,6 +4,16 @@ All notable changes to this extension are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versions
 follow [Semantic Versioning](https://semver.org/).
 
+## [1.1.1] - 2026-12-22
+
+### Changed
+
+- The description and the README say first that the snippets are for WordPress.
+
+### Fixed
+
+- `ef-get-link` opens the link in a new tab if the editor chose that.
+
 ## [1.1.0] - 2026-12-22
 
 ### Added
