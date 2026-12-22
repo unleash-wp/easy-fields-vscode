@@ -17,17 +17,20 @@ the snippets insert. The field panel at the end is a screenshot of Easy Fields.
 
 ## Installation
 
-The extension is not in the Marketplace yet. Build it from this repository:
+1. Download the `.vsix` file from the
+   [latest release](https://github.com/unleash-wp/easy-fields-vscode/releases/latest).
+2. In Visual Studio Code, open the Extensions view.
+3. Open the menu with the three dots, choose **Install from VSIX...** and
+   select the file.
+
+Or use the command line with the name of the file you downloaded:
 
 ```sh
-git clone https://github.com/unleash-wp/easy-fields-vscode.git
-cd easy-fields-vscode
-npx @vscode/vsce package
 code --install-extension easy-fields-snippets-0.1.0.vsix
 ```
 
-Once it is published, you will find it in the Extensions view as
-**Easy Fields Snippets**.
+The extension is not in the Marketplace yet. A version installed from a file
+does not update itself.
 
 ## Quick start
 
@@ -149,13 +152,17 @@ if ( ! empty( $link['url'] ) ) {
 
 ```sh
 php tests/check.php /path/to/wp-content/plugins/easy-fields
+node tests/release.js
 node tools/listing/render.js
 ```
 
 The check reads the plugin's code and tests every snippet against it: PHP
 syntax, function and filter names, field types, options, unique prefixes and
-the tables above. The second command draws the images again and needs
-Playwright and ffmpeg.
+the tables above. The second command checks prefixes and the changelog. The
+third draws the images again and needs Playwright and ffmpeg.
+
+A tag such as `v0.1.0` on `main` builds the VSIX on GitHub and creates the
+release with it.
 
 ## License
 

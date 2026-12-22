@@ -30,26 +30,10 @@ jobs:
         with:
           node-version: 22
 
-      - name: Check snippets JSON and prefixes
+      - name: Check prefixes and CHANGELOG
         run: |
-          node -e '
-            const s = [require("./snippets/php.json"), require("./snippets/php-files.json")].flatMap(Object.entries);
-            const seen = new Set();
-            let fail = 0;
-            for (const [name, v] of s) {
-              for (const p of [].concat(v.prefix)) {
-                if (seen.has(p)) { console.log("Duplicate prefix " + p + " in " + name); fail++; }
-                seen.add(p);
-              }
-            }
-            process.exit(fail ? 1 : 0);
-          '
-
-      - name: Version must have a CHANGELOG entry
-        run: |
-          version="$(node -p 'require("./package.json").version')"
-          grep -q "^## \[$version\]" CHANGELOG.md || { echo "CHANGELOG.md has no entry for $version"; exit 1; }
-          echo "VERSION=$version" >> "$GITHUB_ENV"
+          node tests/release.js
+          echo "VERSION=$(node -p 'require("./package.json").version')" >> "$GITHUB_ENV"
 
       - name: Package
         run: npx --yes @vscode/vsce@4.1.1 package --out "easy-fields-snippets-$VERSION.vsix"
